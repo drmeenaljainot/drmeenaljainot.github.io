@@ -243,7 +243,8 @@ def merge_imported_faqs():
 def imported_page(key, path, title, h1, crumbs, extra_schema=(), desc=None, tail=""):
     blocks = legacy.blocks_of(key)
     faqs = legacy.faq_pairs(blocks)
-    body = f'<p class="answer">{e(legacy.first_paragraph(blocks, 260))}</p>' + legacy.render(blocks, h1, e) + tail + book_html()
+    lead, rest = legacy.split_lead(blocks)
+    body = f'<p class="answer">{e(lead)}</p>' + legacy.render(rest, h1, e) + tail + book_html()
     schema = list(extra_schema) + ([faq_schema(faqs)] if faqs else [])
     add(path, title, desc or legacy.first_paragraph(blocks, 158), h1, body, crumbs, schema)
 
@@ -312,7 +313,8 @@ def build_phase_b():
     cards = []
     for d in posts:
         blocks = [tuple(b) for b in d["blocks"]]
-        post = f'<p class="answer">{e(d["description"])}</p>' + legacy.render(blocks, d["title"], e) + f'<p>Related: {SVC_LINK}.</p>' + book_html()
+        lead, rest = legacy.split_lead(blocks)
+        post = f'<p class="answer">{e(lead or d["description"])}</p>' + legacy.render(rest, d["title"], e) + f'<p>Related: {SVC_LINK}.</p>' + book_html()
         art = {"@type": "Article", "headline": d["title"], "author": org_ref(), "publisher": org_ref(), "mainEntityOfPage": url(d["path"]), "inLanguage": "en-IN"}
         if d.get("date"):
             art["datePublished"] = d["date"]

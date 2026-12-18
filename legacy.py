@@ -79,3 +79,13 @@ BLOGS = {
     "blog_equilibrium": ("/blogs/equilibrium-and-righting-reactions-in-children/", "Equilibrium and Righting Reactions in Children"),
     "blog_gut": ("/blogs/Gut-Health-and-Child-Development/", "Gut Health and Child Development: Why the Gut-Brain Axis Matters"),
 }
+
+
+def split_lead(blocks, max_chars=420):
+    """Return (lead paragraph, remaining blocks). The lead becomes the highlighted answer box, so it must not repeat in the body."""
+    for i, (tag, text) in enumerate(blocks):
+        if tag == "p" and len(text) > 80:
+            if len(text) <= max_chars:
+                return text, blocks[:i] + blocks[i + 1:]
+            return first_paragraph(blocks, 260), blocks
+    return "", blocks
