@@ -165,3 +165,28 @@ CONDITIONS.update({
         "services": ["speech-therapy", "occupational-therapy", "special-education"],
     },
 })
+
+
+SERVICES["physiotherapy"] = {
+    "name": "Child Physiotherapy",
+    "short": "Child physiotherapy",
+    "h1": "Child Physiotherapy (Paediatric Physiotherapy) for Children",
+    "answer": "Child physiotherapy helps children who are late to sit, crawl or walk, have weak or stiff muscles, poor balance or coordination, or need support with movement after a neurological condition such as cerebral palsy.",
+    "includes": ["Movement and milestone therapy", "Strength, balance and coordination training", "Gait and walking practice", "Posture and positioning guidance for parents"],
+    "signs": [
+        "Late sitting, crawling, standing or walking",
+        "Muscles that feel very stiff or very floppy",
+        "Frequent falls, clumsiness or poor balance",
+        "Walking on toes or an uneven way of walking",
+        "Tiring quickly during play compared with other children",
+    ],
+    "approach": "Each child starts with an assessment of movement, strength, balance and posture. Sessions use games, equipment such as therapy balls and parallel bars, and practice of everyday movements, and parents are shown exercises and safe positioning to continue at home. Medical care stays with your child's doctor.",
+    "faq": [
+        ["When should a child see a physiotherapist?", "If your child is late reaching movement milestones, walks unusually, falls often or has very stiff or floppy muscles, an assessment is a reasonable step. Your paediatrician can also refer you."],
+        ["How is child physiotherapy different from adult physiotherapy?", "Child physiotherapy is built around play and development. Goals follow the milestones a child is working towards, and parents are trained so practice continues at home."],
+    ],
+    "legacy": [],
+}
+for _k in ("cerebral-palsy", "developmental-delay"):
+    if "physiotherapy" not in CONDITIONS[_k]["services"]:
+        CONDITIONS[_k]["services"].insert(0, "physiotherapy")
