@@ -17,6 +17,7 @@ from content import CONDITIONS, HOME_FAQ, SERVICES
 import legacy
 
 ROOT = Path(__file__).resolve().parent
+LIVE = "--cutover" in sys.argv  # default builds are noindex previews; --cutover is the real, indexable site
 OUT = ROOT / "docs"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 DOMAIN = SITE["domain"]
@@ -414,7 +415,7 @@ def render(p: dict) -> str:
         bc_html = "<nav aria-label='Breadcrumb' class='crumbs'><ol>" + "".join(f"<li>{link(pt, t) if i < len(crumbs) - 1 else e(t)}</li>" for i, (t, pt) in enumerate((c[0], c[1]) for c in crumbs)) + "</ol></nav>"
         schema.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "item": url(pt)} for i, (t, pt) in enumerate(crumbs)]})
     ld = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False) if schema else ""
-    robots = "" if p["index"] else '<meta name="robots" content="noindex,follow">'
+    robots = "" if (p["index"] and LIVE) else '<meta name="robots" content="noindex,follow">'
     return f"""<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p['title'])}</title><meta name="description" content="{e(p['desc'])}"><link rel="canonical" href="{e(canon)}">{robots}
@@ -464,7 +465,11 @@ def main():
     urls = "".join(f"<url><loc>{url(p['path'])}</loc><lastmod>{TODAY}</lastmod></url>" for p in PAGES if p["index"])
     write(OUT / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Google-Extended", "Bingbot", "Googlebot"]
-    write(OUT / "robots.txt", "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {DOMAIN}/sitemap.xml\n")
+    if LIVE:
+        robots_txt = "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {DOMAIN}/sitemap.xml\n"
+    else:
+        robots_txt = "User-agent: *\nDisallow: /\n\n# Preview build, not indexable. For the real site run: python3 build.py --cutover\n"
+    write(OUT / "robots.txt", robots_txt)
     lines = [f"# {NAME}", "", f"> {NAME} is a children's therapy centre in Gurgaon, India, founded in {SITE['founded']} by {SITE['founder']}. It offers speech and language therapy, occupational therapy, special education and behaviour therapy (ABA).", "", "## Centres"]
     lines += [f"- [{SECTORS[s]['label']}]({url(sector_path(s))}): {address_line(s)}" for s in SECTORS]
     lines += ["", "## Services"] + [f"- [{v['name']}]({url('/' + k + '/')}): {v['answer']}" for k, v in SERVICES.items()]

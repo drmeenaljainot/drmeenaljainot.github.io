@@ -1,28 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-Sitemap: https://www.msquareclinic.com/sitemap.xml
+# Preview build, not indexable. For the real site run: python3 build.py --cutover
