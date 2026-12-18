@@ -133,3 +133,35 @@ CONDITIONS = {
         "services": ["occupational-therapy", "special-education"],
     },
 }
+
+
+CONDITIONS.update({
+    "speech-delay": {
+        "name": "Speech Delay", "h1": "Speech Delay and Late Talkers in Gurgaon",
+        "answer": "A child with a speech or language delay says fewer words, or is harder to understand, than most children of the same age. Many late talkers catch up with early help, so checking sooner is better than waiting.",
+        "signs": ["Few or no words by 18 months, or no two-word phrases by 2 years", "Not pointing, waving or responding when called", "Speech that is hard for family to understand after age 3", "Difficulty following simple instructions", "Frustration or tantrums when unable to communicate"],
+        "help": "A speech and language therapist checks understanding, speaking, sounds and social communication, then sets goals with the family. Sessions use play, and parents are shown simple activities for daily routines. A hearing check is often advised as part of the first steps.",
+        "services": ["speech-therapy", "special-education"],
+    },
+    "developmental-delay": {
+        "name": "Developmental Delay", "h1": "Developmental Delay Support for Children in Gurgaon",
+        "answer": "Developmental delay means a child is taking longer than expected to reach milestones in movement, speech, thinking, play or self-care. Early support helps children build these skills sooner.",
+        "signs": ["Late sitting, crawling or walking", "Few words or limited understanding for their age", "Difficulty with play, attention or following routines", "Trouble feeding or dressing independently", "Falling behind children of the same age in several areas"],
+        "help": "A multidisciplinary assessment looks at movement, communication, play and daily skills together. The team then builds one plan across occupational therapy, speech therapy and special education, and trains parents to carry it into home routines.",
+        "services": ["occupational-therapy", "speech-therapy", "special-education"],
+    },
+    "oral-motor-and-feeding": {
+        "name": "Oral Motor and Feeding", "h1": "Oral Motor and Feeding Therapy for Children in Gurgaon",
+        "answer": "Some children find it hard to chew, swallow, drink or move their lips and tongue for speech. Oral motor and feeding therapy builds these muscle skills and helps children accept a wider range of foods.",
+        "signs": ["Drooling beyond the usual age", "Gagging, coughing or choking on foods or drinks", "Very limited foods or refusing certain textures", "Difficulty chewing or keeping food in the mouth", "Unclear speech linked to weak lip or tongue movement"],
+        "help": "Speech and language therapists and occupational therapists look at muscle strength, coordination and sensory responses to food. Therapy uses gradual, play-based exercises and mealtime strategies for parents. Any medical cause is for your child's doctor to assess.",
+        "services": ["speech-therapy", "occupational-therapy"],
+    },
+    "early-intervention": {
+        "name": "Early Intervention", "h1": "Early Intervention for Young Children in Gurgaon",
+        "answer": "Early intervention is therapy and learning support for children under about six who show developmental delays. The brain learns fastest in the early years, so starting early often leads to better progress.",
+        "signs": ["Missing milestones for movement, speech or play", "Limited eye contact or response to their name", "Difficulty with attention, sitting or following routines", "Strong reactions to sound, touch or change", "Not ready for preschool routines such as sitting in a group"],
+        "help": "M SQUARE combines speech therapy, occupational therapy and special education for young children, and runs an Extended Early Intervention Program (EEIP) for ages 3 to 5 that builds school readiness, play skills and self-care.",
+        "services": ["speech-therapy", "occupational-therapy", "special-education"],
+    },
+})

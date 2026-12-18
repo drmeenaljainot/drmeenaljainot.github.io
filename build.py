@@ -397,11 +397,16 @@ def footer() -> str:
     svc = " · ".join(link('/' + k + '/', v['name']) for k, v in SERVICES.items())
     return f"""<footer><div class="cols">{cols}</div><p>{svc}</p>
 <p>{e(NAME)} · <a href="tel:{SITE['phone_tel']}">{e(SITE['phone_display'])}</a> · <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p>
-<p>{e(SITE['hours'][0]['label'])}; {e(SITE['hours'][1]['label'])}. {e(SITE['hours_note'])}</p></footer>"""
+<p>{e(SITE['hours'][0]['label'])}; {e(SITE['hours'][1]['label'])}. {e(SITE['hours_note'])}</p>{social_html()}</footer>"""
 
 
 def render(p: dict) -> str:
     canon = url(p["path"])
+    # Share image: the page's own first photo if it has one, else the home photo. 960 px WebP, ~20-60 KB.
+    import re as _re
+    m = _re.search(r'src="(/img/[^"]+)"', p["body"])
+    share = m.group(1) if m else (f"/img/{PHOTOS['home']}-960.webp" if PHOTOS else "")
+    og_image = f'<meta property="og:image" content="{e(DOMAIN + share)}">' if share else ""
     crumbs = [("Home", "/")] + p["crumbs"]
     bc_html = ""
     schema = list(p["schema"])
@@ -415,12 +420,19 @@ def render(p: dict) -> str:
 <title>{e(p['title'])}</title><meta name="description" content="{e(p['desc'])}"><link rel="canonical" href="{e(canon)}">{robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}"><meta property="og:url" content="{e(canon)}">
-<meta name="twitter:card" content="summary"><style>{CSS}</style>
+{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/">{e(NAME)}</a>{nav()}</header>
 <main id="main">{bc_html}<h1>{e(p['h1'])}</h1>{p['body']}</main>{footer()}</body></html>
 """
+
+
+def social_html() -> str:
+    """Footer links to every social profile that has a URL in site.json, plus WhatsApp."""
+    items = [(k.replace("TODO_", "").title(), v) for k, v in SITE["social"].items() if v]
+    items.append(("WhatsApp", "https://wa.me/" + SITE["phone_tel"].lstrip("+")))
+    return "<p>Follow and message us: " + " · ".join(f'<a rel="me noopener" href="{e(v)}">{e(n)}</a>' for n, v in items) + "</p>"
 
 
 CSS = """:root{--c:#1d5c63;--bg:#fbfaf7;--t:#1f2a2c}*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg)}
