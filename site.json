@@ -1,0 +1,46 @@
+{
+  "domain": "https://www.msquareclinic.com",
+  "name": "M SQUARE: Mind and Mobility",
+  "short_name": "M SQUARE",
+  "founded": "2020",
+  "founder": "Dr. Meenal Jain",
+  "phone_display": "+91 94191 66920",
+  "phone_tel": "+919419166920",
+  "email": "admin@msquareclinic.com",
+  "hours": [
+    {"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "19:00", "label": "Monday to Friday: 9:30 AM to 7:00 PM"},
+    {"days": ["Saturday"], "opens": "10:00", "closes": "14:00", "label": "Saturday: 10:00 AM to 2:00 PM"}
+  ],
+  "hours_note": "Sunday: closed. Early Intervention Program (EEIP): Monday to Friday, 9:30 AM to 1:00 PM.",
+  "social": {
+    "TODO_facebook": "",
+    "TODO_instagram": "",
+    "youtube": "https://youtube.com/@msquareclinic"
+  },
+  "sectors": {
+    "48": {
+      "slug": "sector-48-gurgaon",
+      "label": "Sector 48, Gurgaon",
+      "street": "Vipul World, Sohna Road, Sector 48",
+      "map_url": "",
+      "gbp_url": "",
+      "nearby": ["South City 2", "Sohna Road", "Tulip Chowk", "Badshahpur", "Sector 72", "Sector 70", "Sector 70A", "Sector 49", "Sector 47", "Hero Honda Chowk", "Subhash Chowk", "Southern Peripheral Road (SPR)"]
+    },
+    "91": {
+      "slug": "sector-91-gurgaon",
+      "label": "Sector 91, Gurgaon",
+      "street": "DLF Garden City, Sector 91",
+      "map_url": "",
+      "gbp_url": "",
+      "nearby": ["Sector 90", "Sector 93", "Sector 95"]
+    },
+    "46": {
+      "slug": "sector-46-gurgaon",
+      "label": "Sector 46, Gurgaon",
+      "street": "Sector 46",
+      "map_url": "",
+      "gbp_url": "",
+      "nearby": []
+    }
+  }
+}
