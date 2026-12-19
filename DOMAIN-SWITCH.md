@@ -8,7 +8,7 @@ Status: PLAN ONLY. Nothing below has been done. Do not start without the owner's
 |---|---|
 | Registrar / DNS panel | Squarespace Domains (name servers `ns-cloud-d1..d4.googledomains.com`), expires 2027-11-29 |
 | `www` | CNAME `ghs.googlehosted.com` (Google Sites) |
-| Apex (no www) | A `198.185.159.145`, http redirects (301) |
+| Apex (no www) | A `198.185.159.145` is created by **Squarespace Domain Forwarding** (not editable). It 301-redirects `msquareclinic.com/...` to `http://www.msquareclinic.com/...` keeping the path, with a valid HTTPS certificate. |
 | Email | MX `aspmx.l.google.com` + alts (Google Workspace), SPF `v=spf1 include:_spf.google.com ~all` |
 | Old URLs | all 40 covered by a page or redirect stub on the new site |
 
@@ -17,9 +17,9 @@ Status: PLAN ONLY. Nothing below has been done. Do not start without the owner's
 ## Rollback values (write these down first)
 
 - `www` CNAME -> `ghs.googlehosted.com`
-- Apex A -> `198.185.159.145`
+- Apex: nothing to roll back (the forwarding rule is not changed, except optionally its destination, see Phase 1)
 
-Rolling back = put those two back. The Google Site stays published and untouched until the new site is confirmed, so rollback takes minutes plus DNS cache time.
+Rolling back = put the `www` CNAME back. The Google Site stays published and untouched until the new site is confirmed, so rollback takes minutes plus DNS cache time.
 
 ## Phase 0: before switch day (no risk)
 
@@ -27,15 +27,14 @@ Rolling back = put those two back. The Google Site stays published and untouched
 2. Fill gaps: Sector 46 address and nearby areas, team headshots, parent-guide drafts.
 3. Add the domain to Google Search Console as a **Domain property** (DNS TXT record; harmless to email). This captures a baseline of the old site's search traffic.
 4. Add the site to Bing Webmaster Tools (import from Search Console). ChatGPT search leans on Bing's index.
-5. Lower the TTL on the `www` and apex records to 300 seconds, 24 hours before the switch.
+5. TTL: the apex record is managed by Squarespace and cannot be edited; lower the `www` CNAME TTL if the panel allows it. If not, propagation can take up to 4 hours; the old Google Site keeps serving until then, so nothing breaks.
 
 ## Phase 1: switch day (about 30 minutes of work, up to a few hours to settle)
 
-1. `python3 build.py --cutover` (removes noindex, opens robots.txt, writes `docs/CNAME` = `www.msquareclinic.com`), run `check.py`, commit, push.
+1. `python3 build.py --cutover` (removes noindex, opens robots.txt, adds Google Analytics G-YZNDR6H2JY, writes `docs/CNAME` = `www.msquareclinic.com`), run `check.py`, commit, push.
 2. In the GitHub repo: Settings > Pages > Custom domain = `www.msquareclinic.com`.
-3. In Squarespace Domains > DNS:
-   - Change `www` CNAME from `ghs.googlehosted.com` to `drmeenaljainot.github.io`.
-   - Replace the apex A record with four: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (optionally the four AAAA: `2606:50c0:8000::153`, `8001::153`, `8002::153`, `8003::153`). GitHub then redirects the apex to `www`.
+3. In Squarespace Domains > DNS, change **only** the `www` CNAME from `ghs.googlehosted.com` to `drmeenaljainot.github.io`.
+   **Leave the apex alone.** Squarespace Domain Forwarding already 301-redirects `msquareclinic.com` to `www`, keeping the path. Optionally open Manage rules and change the destination from `http://www.msquareclinic.com` to `https://www.msquareclinic.com` so there is one hop instead of two. No GitHub apex A/AAAA records are needed.
 4. Wait for GitHub to issue the HTTPS certificate (minutes to about an hour), then tick **Enforce HTTPS**.
 
 ## Phase 2: verify (same day)
