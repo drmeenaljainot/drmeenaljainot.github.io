@@ -209,6 +209,29 @@ def reviews_teaser() -> str:
     return f'<section><h2>What parents say</h2>{rating}{"".join(review_quote(r) for r in picked)}<p>{link("/reviews/", "Read all parent reviews")}.</p></section>\n'
 
 
+def load_updates() -> list:
+    path = ROOT / "content_data" / "updates.json"
+    items = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    return sorted(items, key=lambda u: u["date"], reverse=True)
+
+
+def updates_teaser() -> str:
+    """Latest Google Business Profile updates on the home page: newest per clinic first, up to three."""
+    items = load_updates()
+    picked, used = [], set()
+    for u in items:
+        if u["sector"] not in used and u["sector"] in SECTORS:
+            picked.append(u)
+            used.add(u["sector"])
+    picked = picked[:3]
+    if not picked:
+        return ""
+    def short(text: str) -> str:
+        return text if len(text) <= 190 else text[:190].rsplit(" ", 1)[0] + "..."
+    cards = "".join(f'<article><h3>{e(u["title"])}</h3><p><time datetime="{e(u["date"])}">{e(u["date"])}</time> · {e(SECTORS[u["sector"]]["label"])}</p><p>{e(short(u["body"]))}</p></article>' for u in picked)
+    return f'<section><h2>Latest from our centres</h2>{cards}<p>{link("/updates/", "See all updates")}.</p></section>\n'
+
+
 # ---------------------------------------------------------------- pages
 def build_pages():
     # Home
@@ -223,7 +246,7 @@ def build_pages():
 <section><h2>How we work with your child</h2><ol class="steps"><li><strong>Assessment</strong><br>We observe your child, talk with you and check speech, movement, play and learning.</li><li><strong>Personal plan</strong><br>Clear goals set with you, using play-based sessions with the right therapists together.</li><li><strong>Parents involved</strong><br>You learn simple activities to practise at home so progress continues between sessions.</li></ol></section>
 <section id="centres"><h2>Our Gurgaon centres</h2><ul class="cards">{sector_cards}</ul></section>
 <section><h2>Timings</h2>{hours_html()}</section>
-{reviews_teaser()}{faq_html(HOME_FAQ)}{book_html()}"""
+{reviews_teaser()}{updates_teaser()}{faq_html(HOME_FAQ)}{book_html()}"""
     org = {
         "@type": "Organization", "@id": url("/#organization"), "name": NAME, "alternateName": SHORT, "url": url("/"),
         "telephone": SITE["phone_tel"], "email": SITE["email"], "foundingDate": SITE["founded"], "logo": url("/logo-512.png"),
@@ -435,8 +458,7 @@ def build_phase_b():
         f'<p class="answer">Practical articles for parents from the therapists at M SQUARE, Gurgaon.</p><ul class="posts">{"".join(cards)}</ul>', [("Blog", "/blogs/")])
 
     # Updates feed: content_data/updates.json, filled by the Google post automation. Page exists once there is one.
-    updates = json.loads((ROOT / "content_data" / "updates.json").read_text(encoding="utf-8"))
-    updates.sort(key=lambda u: u["date"], reverse=True)
+    updates = load_updates()
     if updates:
         items = "".join(f'<article><h2>{e(u["title"])}</h2><p><time datetime="{e(u["date"])}">{e(u["date"])}</time> · {link(sector_path(u["sector"]), SECTORS[u["sector"]]["label"])}</p><p>{e(u["body"])}</p></article>' for u in updates[:60])
         add("/updates/", "Latest Updates from M SQUARE Gurgaon",
@@ -507,10 +529,15 @@ def nav() -> str:
     return "<nav aria-label='Main'>" + "".join(link(p, t) for p, t in items) + "</nav>"
 
 
+def updates_link() -> str:
+    return '<a href="/updates/">Latest updates</a> · ' if load_updates() else ""
+
+
 def footer() -> str:
     cols = "".join(f"<div><strong>{link(sector_path(s), SECTORS[s]['label'])}</strong><br>{e(address_line(s))}</div>" for s in SECTORS)
     svc = " · ".join(link('/' + k + '/', v['name']) for k, v in SERVICES.items())
     return f"""<footer><div class="cols">{cols}</div><p>{svc}</p>
+<p>{updates_link()}<a href="/reviews/">Parent reviews</a></p>
 <p>{e(NAME)} · <a href="tel:{SITE['phone_tel']}">{e(SITE['phone_display'])}</a> · <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p>
 <p>{e(SITE['hours'][0]['label'])}; {e(SITE['hours'][1]['label'])}. {e(SITE['hours_note'])}</p>{social_html()}</footer>"""
 
