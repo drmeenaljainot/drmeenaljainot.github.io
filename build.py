@@ -463,13 +463,23 @@ def render(p: dict) -> str:
 <title>{e(p['title'])}</title><meta name="description" content="{e(p['desc'])}"><link rel="canonical" href="{e(canon)}">{robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}"><meta property="og:url" content="{e(canon)}">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>{analytics_html()}
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
 {topbar()}<header><div class="bar"><a class="brand" href="/"><img class="logo" src="/logo-96.webp" width="40" height="40" alt="M SQUARE logo"><span>{e(NAME)}</span></a>{nav()}<a class="hcall" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a></div></header>
 {banner}<main id="main" class="{'home' if p.get('hero') else 'card'}">{main_html}</main>{footer()}
 <div class="sticky"><a class="btn p" href="tel:{SITE['phone_tel']}">Call now</a><a class="btn w" href="https://wa.me/{SITE['phone_tel'].lstrip('+')}">WhatsApp</a></div></body></html>
 """
+
+
+def analytics_html() -> str:
+    """GA4 loaded after the page is fully loaded and the browser is idle, so it never delays first paint. Live builds only."""
+    gid = SITE.get("analytics_id")
+    if not (LIVE and gid):
+        return ""
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','" + gid + "');"
+            "addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=1;"
+            "s.src='https://www.googletagmanager.com/gtag/js?id=" + gid + "';document.head.appendChild(s)},{timeout:3000})})</script>")
 
 
 def topbar() -> str:
