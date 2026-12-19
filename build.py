@@ -50,7 +50,21 @@ def trim(text: str, limit: int) -> str:
     text = " ".join(text.split())
     if len(text) <= limit:
         return text
-    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "."
+    import re as _re
+    # Prefer ending on a full sentence that fits and is long enough to be useful (>= 70 chars).
+    ends = [m.end() for m in _re.finditer(r"[.!?](?=\s|$)", text[:limit])]
+    ends = [i for i in ends if i >= 70]
+    if ends:
+        return text[: ends[-1]].strip()
+    # Otherwise cut at a clause break, then at a word, never leaving a dangling "and/the/of".
+    cut = text[: limit - 1]
+    for sep in ("; ", ", ", " - "):
+        if sep in cut[70:]:
+            return cut[: cut.rindex(sep)].rstrip(",;:") + "."
+    words = cut.rsplit(" ", 1)[0].split()
+    while words and words[-1].lower().strip(",;:") in {"and", "the", "of", "to", "a", "an", "in", "with", "or", "for", "at", "on", "by", "as", "that", "from"}:
+        words.pop()
+    return " ".join(words).rstrip(",;:") + "."
 
 
 def url(path: str) -> str:
@@ -129,6 +143,13 @@ def book_html(sector: str | None = None) -> str:
             f'<a class="btn s" href="mailto:{e(SITE["email"])}">Email</a></p></section>')
 
 
+def therapist_html(v: dict) -> str:
+    t = v.get("therapist")
+    if not t:
+        return ""
+    return f'<section><h2>{e(t[0])}</h2><p>{e(t[1])}</p><p>{link("/msquare-team/", "Meet our therapists in Gurgaon")}.</p></section>\n'
+
+
 # ---------------------------------------------------------------- pages
 def build_pages():
     # Home
@@ -160,7 +181,7 @@ def build_pages():
     svc = "".join(f"<section><h2>{link('/' + k + '/', v['name'])}</h2><p>{e(v['answer'])}</p><p>Available in: " + ", ".join(link(sector_service_path(s, k), SECTORS[s]['label']) for s in SECTORS) + "</p></section>" for k, v in SERVICES.items())
     add("/services/", "Children's Therapy Services in Gurgaon | M SQUARE",
         "Speech and language therapy, occupational therapy, special education and behaviour therapy for children at M SQUARE in Gurgaon.",
-        "Children's Therapy Services in Gurgaon", f'<p class="answer">M SQUARE offers four main therapy services for children at its Gurgaon centres.</p>{svc}{book_html()}',
+        "Children's Therapy Services in Gurgaon", f'<p class="answer">M SQUARE offers {len(SERVICES)} therapy services for children at its Gurgaon centres: speech and language therapy, occupational therapy, special education, behaviour therapy and child physiotherapy.</p>{svc}{book_html()}',
         [("Services", "/services/")])
 
     # Core service pages
@@ -171,9 +192,9 @@ def build_pages():
 <section><h2>What {e(v['short'].lower())} includes</h2><ul>{''.join(f'<li>{e(i)}</li>' for i in v['includes'])}</ul></section>
 <section><h2>Signs a child may benefit</h2><ul>{''.join(f'<li>{e(i)}</li>' for i in v['signs'])}</ul><p>These are common signs, not a diagnosis. An assessment is the way to find out.</p></section>
 <section><h2>How we work</h2><p>{e(v['approach'])}</p></section>
-<section><h2>Where to find us in Gurgaon</h2><ul>{locs}</ul></section>
+{therapist_html(v)}<section><h2>Where to find us in Gurgaon</h2><ul>{locs}</ul></section>
 {faq_html(faqs)}{book_html()}"""
-        add(f"/{k}/", f"{v['name']} for Children in Gurgaon | M SQUARE",
+        add(f"/{k}/", v.get("seo_title") or f"{v['name']} for Children in Gurgaon | M SQUARE",
             f"{v['name']} for children at M SQUARE's Gurgaon centres in Sector 48, Sector 91 and Sector 46. Call {SITE['phone_display']} to book an assessment.", v["h1"] + " in Gurgaon", body,
             [("Services", "/services/"), (v["name"], f"/{k}/")], [faq_schema(faqs)])
 
@@ -271,7 +292,8 @@ def build_phase_b():
                   desc="M SQUARE partners with Gurgaon schools on developmental screening, teacher training and in-school therapy support.",
                   tail='<h2>School workshops</h2><ul><li>' + link("/school-collaboration-gurgaon/our-montessori-house/", "Workshop at Our Montessori House, Gurgaon") + "</li><li>" + link("/school-collaboration-gurgaon/sproutling-kids/", "Workshop at Sproutling Kids, Gurgaon") + "</li></ul>")
     imported_page("montessori", "/school-collaboration-gurgaon/our-montessori-house/", "Preschool Workshop at Our Montessori House, Gurgaon | M SQUARE",
-                  "Workshop at Our Montessori House, Gurgaon", [("School collaboration in Gurgaon", "/school-collaboration-gurgaon/"), ("Our Montessori House", "/school-collaboration-gurgaon/our-montessori-house/")])
+                  "Workshop at Our Montessori House, Gurgaon", [("School collaboration in Gurgaon", "/school-collaboration-gurgaon/"), ("Our Montessori House", "/school-collaboration-gurgaon/our-montessori-house/")],
+                  desc="Dr. Meenal Jain of M SQUARE led a preschool workshop at Our Montessori House, Gurgaon, on early signs of developmental concerns in children aged 2 to 6.")
     imported_page("sproutling", "/school-collaboration-gurgaon/sproutling-kids/", "Therapy Workshop at Sproutling Kids, Gurgaon | M SQUARE",
                   "Workshop at Sproutling Kids, Gurgaon", [("School collaboration in Gurgaon", "/school-collaboration-gurgaon/"), ("Sproutling Kids", "/school-collaboration-gurgaon/sproutling-kids/")])
 
@@ -327,7 +349,7 @@ def build_phase_b():
         art = {"@type": "Article", "headline": d["title"], "author": org_ref(), "publisher": org_ref(), "mainEntityOfPage": url(d["path"]), "inLanguage": "en-IN"}
         if d.get("date"):
             art["datePublished"] = d["date"]
-        add(d["path"], d["title"], d["description"], d["title"], post, [("Blog", "/blogs/"), (d["title"], d["path"])], [art])
+        add(d["path"], d.get("seo_title") or d["title"], d["description"], d["title"], post, [("Blog", "/blogs/"), (d["title"], d["path"])], [art])
         cards.append(f"<li>{link(d['path'], d['title'])}<br>{e(d['description'])}</li>")
     add("/blogs/", "Child Development Blog: Therapy Tips for Parents | M SQUARE",
         "Articles from M SQUARE therapists on speech, motor skills, screen time, behaviour and development for children in Gurgaon.", "Child Development Blog",

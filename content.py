@@ -190,3 +190,9 @@ SERVICES["physiotherapy"] = {
 for _k in ("cerebral-palsy", "developmental-delay"):
     if "physiotherapy" not in CONDITIONS[_k]["services"]:
         CONDITIONS[_k]["services"].insert(0, "physiotherapy")
+
+
+SERVICES["occupational-therapy"]["seo_title"] = "Occupational Therapy Centre in Gurgaon for Children | M SQUARE"
+SERVICES["occupational-therapy"]["therapist"] = ("Occupational therapist in Gurgaon", "Our occupational therapists in Gurgaon work with children, and the team is led by Dr. Meenal Jain, a senior occupational therapist with a Master of Occupational Therapy in Neurology and more than 15 years of experience. Sessions are available at our Sector 48, Sector 91 and Sector 46 centres.")
+SERVICES["speech-therapy"]["seo_title"] = "Speech Therapy Centre in Gurgaon for Children | M SQUARE"
+SERVICES["speech-therapy"]["therapist"] = ("Speech therapist in Gurgaon", "Our speech and language therapists in Gurgaon work with children on speech sounds, language, communication and feeding. Every child starts with an assessment, and sessions are available at our Sector 48, Sector 91 and Sector 46 centres.")
