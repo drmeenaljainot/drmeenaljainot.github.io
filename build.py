@@ -110,7 +110,7 @@ def clinic_schema(sector: str) -> dict:
         "telephone": SITE["phone_tel"],
         "email": SITE["email"],
         "medicalSpecialty": "Pediatric",
-        "address": {"@type": "PostalAddress", "streetAddress": s["street"], "addressLocality": "Gurgaon", "addressRegion": "Haryana", "addressCountry": "IN"},
+        "address": {"@type": "PostalAddress", "streetAddress": s["street"], "addressLocality": "Gurgaon", **({"postalCode": s["postal"]} if s.get("postal") else {}), "addressRegion": "Haryana", "addressCountry": "IN"},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": h["days"], "opens": h["opens"], "closes": h["closes"]} for h in SITE["hours"]],
         "parentOrganization": org_ref(),
         "areaServed": [{"@type": "City", "name": "Gurgaon"}] + [{"@type": "Place", "name": f"{n}, Gurgaon"} for n in s["nearby"]],
@@ -128,7 +128,8 @@ def hours_html() -> str:
 
 
 def address_line(sector: str) -> str:
-    return f"{SECTORS[sector]['street']}, Gurgaon, Haryana"
+    d = SECTORS[sector]
+    return f"{d['street']}, Gurgaon, Haryana" + (f" {d['postal']}" if d.get("postal") else "")
 
 
 def other_sector_links(sector: str) -> str:

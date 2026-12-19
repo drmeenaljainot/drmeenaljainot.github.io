@@ -72,10 +72,11 @@
     "46": {
       "slug": "sector-46-gurgaon",
       "label": "Sector 46, Gurgaon",
-      "street": "Sector 46",
+      "street": "2600, Sector 46",
       "map_url": "https://share.google/GOeOVKFjmFt1P3i6k",
       "gbp_url": "https://share.google/GOeOVKFjmFt1P3i6k",
-      "nearby": []
+      "nearby": [],
+      "postal": "122003"
     }
   },
   "theme": "brand",
