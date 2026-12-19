@@ -35,3 +35,9 @@ Each automation only has to append to one of the JSON files above, commit, and l
 ## Speed
 
 Pages are static HTML with the CSS inlined, no JavaScript framework, and no render-blocking files. Photos are converted to WebP at 480 and 960 px, carry width and height (no layout shift), and load lazily except the single top image. Videos load only when tapped.
+
+## Reviews
+
+- `content_data/google_reviews.json` is written by the weekly job in the private marketing repo. Do not edit it by hand.
+- `content_data/reviews_hidden.json` lists Google review ids to hide (the id is in `google_reviews.json`).
+- `content_data/reviews.json` holds the hand-copied reviews. Set `"active": false` on one to hide it. Duplicates of Google reviews are dropped automatically.

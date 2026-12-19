@@ -6,6 +6,7 @@ Usage: python3 build.py            build the preview
 """
 from __future__ import annotations
 
+import datetime
 import json
 import shutil
 import sys
@@ -150,6 +151,64 @@ def therapist_html(v: dict) -> str:
     return f'<section><h2>{e(t[0])}</h2><p>{e(t[1])}</p><p>{link("/msquare-team/", "Meet our therapists in Gurgaon")}.</p></section>\n'
 
 
+def load_reviews() -> dict:
+    """Manual reviews (reviews.json) plus Google reviews synced weekly (google_reviews.json), minus hidden and duplicates.
+
+    Hide a review: add its id to content_data/reviews_hidden.json (Google ones), or set "active": false (manual ones).
+    """
+    cd = ROOT / "content_data"
+    manual = [r for r in json.loads((cd / "reviews.json").read_text(encoding="utf-8")) if r.get("active", True)]
+    gpath = cd / "google_reviews.json"
+    google = json.loads(gpath.read_text(encoding="utf-8")) if gpath.exists() else {"overall": {}, "clinics": {}, "reviews": []}
+    hpath = cd / "reviews_hidden.json"
+    hidden = set(json.loads(hpath.read_text(encoding="utf-8"))) if hpath.exists() else set()
+    shown = [r for r in google["reviews"] if r["id"] not in hidden]
+
+    def key(text: str) -> str:
+        return "".join(ch for ch in text.lower() if ch.isalnum())[:60]
+
+    seen = {key(r["text"]) for r in shown}
+    extra = [r for r in manual if key(r["text"]) not in seen]
+    return {"google": shown, "manual": extra, "overall": google.get("overall", {}), "clinics": google.get("clinics", {})}
+
+
+def review_footer(r: dict) -> str:
+    bits = [r["name"]]
+    if r.get("rating"):
+        bits.append(f"{r['rating']} of 5 stars")
+    if r.get("sector") in SECTORS:
+        bits.append(SECTORS[r["sector"]]["label"])
+    if r.get("date"):
+        bits.append(datetime.date.fromisoformat(r["date"]).strftime("%b %Y"))
+    return " · ".join(e(x) for x in bits)
+
+
+def review_quote(r: dict) -> str:
+    return f"<blockquote><p>{e(r['text'])}</p><footer>{review_footer(r)}</footer></blockquote>"
+
+
+def reviews_teaser() -> str:
+    """Three recent written reviews for the home page, from different clinics where possible."""
+    rv = load_reviews()
+    pool = [r for r in rv["google"] if len(r["text"]) <= 320]
+    picked, used = [], set()
+    for r in pool:
+        if r["sector"] not in used:
+            picked.append(r)
+            used.add(r["sector"])
+    for r in pool:
+        if len(picked) >= 3:
+            break
+        if r not in picked:
+            picked.append(r)
+    picked = picked[:3] or [r for r in rv["manual"] if len(r["text"]) <= 320][:3]
+    if not picked:
+        return ""
+    o = rv["overall"]
+    rating = f"<p>Rated {o['average']} out of 5 from {o['total']} reviews on Google.</p>" if o.get("total") else ""
+    return f'<section><h2>What parents say</h2>{rating}{"".join(review_quote(r) for r in picked)}<p>{link("/reviews/", "Read all parent reviews")}.</p></section>\n'
+
+
 # ---------------------------------------------------------------- pages
 def build_pages():
     # Home
@@ -164,7 +223,7 @@ def build_pages():
 <section><h2>How we work with your child</h2><ol class="steps"><li><strong>Assessment</strong><br>We observe your child, talk with you and check speech, movement, play and learning.</li><li><strong>Personal plan</strong><br>Clear goals set with you, using play-based sessions with the right therapists together.</li><li><strong>Parents involved</strong><br>You learn simple activities to practise at home so progress continues between sessions.</li></ol></section>
 <section id="centres"><h2>Our Gurgaon centres</h2><ul class="cards">{sector_cards}</ul></section>
 <section><h2>Timings</h2>{hours_html()}</section>
-{faq_html(HOME_FAQ)}{book_html()}"""
+{reviews_teaser()}{faq_html(HOME_FAQ)}{book_html()}"""
     org = {
         "@type": "Organization", "@id": url("/#organization"), "name": NAME, "alternateName": SHORT, "url": url("/"),
         "telephone": SITE["phone_tel"], "email": SITE["email"], "foundingDate": SITE["founded"], "logo": url("/logo-512.png"),
@@ -328,12 +387,25 @@ def build_phase_b():
         '<p class="answer">The M SQUARE team includes occupational therapists, speech and language therapists, special educators and a counselling psychologist, led by founder and clinical director Dr. Meenal Jain.</p>'
         + f'<div class="people">{cards}</div>' + book_html(), [("Team", "/msquare-team/")], persons)
 
-    # Reviews: content_data/reviews.json (the automation will append Google reviews here)
-    reviews = json.loads((ROOT / "content_data" / "reviews.json").read_text(encoding="utf-8"))
-    quotes = "".join(f"<blockquote><p>{e(r['text'])}</p><footer>{e(r['name'])}{(' · ' + str(r['rating']) + ' of 5 stars') if r.get('rating') else ''}</footer></blockquote>" for r in reviews)
+    # Reviews: Google reviews synced weekly into content_data/google_reviews.json, plus manual ones in reviews.json
+    rv = load_reviews()
+    o = rv["overall"]
+    google_links = ", ".join(
+        f'<a href="{e(SECTORS[sec]["gbp_url"])}" rel="noopener">{e(SECTORS[sec]["label"])} ({c["total"]})</a>'
+        for sec, c in rv["clinics"].items() if sec in SECTORS and c.get("total") and SECTORS[sec].get("gbp_url"))
+    summary = (f'<section><h2>Rated {o["average"]} out of 5 on Google</h2><p>Based on {o["total"]} Google reviews across our centres. '
+               f'Read them on Google: {google_links}.</p></section>') if o.get("total") else ""
+    groups = ""
+    for sec in SECTORS:
+        items = [r for r in rv["google"] if r["sector"] == sec]
+        if items:
+            groups += f'<section><h2>Parent reviews: {e(SECTORS[sec]["label"])}</h2>{"".join(review_quote(r) for r in items)}</section>'
+    more = ""
+    if rv["manual"]:
+        more = f'<section><h2>More parent reviews</h2>{"".join(review_quote(r) for r in rv["manual"])}</section>'
     add("/reviews/", "Parent Reviews of M SQUARE, Gurgaon",
         "Read what parents say about speech therapy, occupational therapy and special education at M SQUARE, Gurgaon.", "Parent Reviews",
-        f'<p class="answer">Parents share their experience of therapy at M SQUARE.</p>{quotes}<p>See our {link("/services/", "therapy services in Gurgaon")} or {link("/contact/", "book an appointment")}.</p>',
+        f'<p class="answer">Parents share their experience of therapy at M SQUARE.</p>{summary}{groups}{more}<p>See our {link("/services/", "therapy services in Gurgaon")} or {link("/contact/", "book an appointment")}.</p>',
         [("Reviews", "/reviews/")])
 
     # Videos: click-to-load so the page stays light

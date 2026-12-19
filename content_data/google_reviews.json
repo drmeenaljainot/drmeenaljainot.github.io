@@ -1,0 +1,391 @@
+{
+ "updated": "2026-12-19",
+ "overall": {
+  "total": 97,
+  "average": 4.9
+ },
+ "clinics": {
+  "48": {
+   "total": 76,
+   "average": 4.9
+  },
+  "91": {
+   "total": 21,
+   "average": 5.0
+  },
+  "46": {
+   "total": 0,
+   "average": 0.0
+  }
+ },
+ "reviews": [
+  {
+   "id": "AbFvOqlk1Mq4zjCXvv9mb26LY0P4OPOcCGADVkMFrOYsqPMapTO9q2Uvpos72U3wdFjqJ7kY4D39",
+   "name": "Ritika C.",
+   "rating": 5,
+   "text": "Rahul sir is the best speech therapist and he is not just a teacher but a mentor who be with student in each and every situation and take care of them very nicely . I would highly recommend all of you to visit him",
+   "date": "2026-09-26",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkvMwA-UnH6lZP1qh2xfT8clOZ9JSLJrigbGSi8gEhYsxjPr_1diKXNGBw18YaJGDFbKGVJ",
+   "name": "Ajeet S.",
+   "rating": 5,
+   "text": "Rahul sir is a good speech therapist who help every student in improvement and give great result . I would recommend all of you to visit him .",
+   "date": "2026-09-26",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnGO0ag4zx-3Z-LHFQO9bRKmMpToNuYn-Bf5sF0j7bAUOk0rh2LKZkjwNvYGpuXAegX5FO-Tw",
+   "name": "Kshitij S.",
+   "rating": 5,
+   "text": "Dr. Himanshu did speech therapy for my grandmother, after she suffered brain stroke and half body paralysis. From a state where she had to be fed through a feeding tube till my grandmother could eat roti-dal on her own, Dr. Himanshu really helped in her recovery. Towards the end there was clear improvement in her speech and eating. She is pleasant to talk to and respectful towards elders.",
+   "date": "2026-04-07",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqlMovCUaLaYkKsDGGWq6S6B4meh4HrHXvk1YWt4wQ6KamPTR-UJHRxixywui7onYw-GK1rwug",
+   "name": "Riddhi B.",
+   "rating": 5,
+   "text": "I’m truly grateful for the support we received at this therapy centre. Over the past one year, it has been an incredible journey for my son, and we have seen a drastic positive change in him. The therapists are compassionate, patient, and genuinely invested in his growth. The environment is safe and welcoming, which made a big difference. Highly recommended for anyone seeking meaningful support.",
+   "date": "2026-04-07",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkYeu5_7tCyE8sRJoT-4OxWGtGkOrcONzFX5FwMGtYZHBkQx5dsg1IN8e1arIrs0DKSgN4zww",
+   "name": "Neetu S.",
+   "rating": 5,
+   "text": "I am taking sessions for my Son from last last 4 months and happy to share that I found right place for my child . Rahul Sir has been wonderful in guiding speech development. Their friendly and professional approach makes sessions enjoyable, and we are very happy with the improvement so far. Also would like to express my heartfelt thanks to Kavita Mam and Komal Mam for their dedication and care. Their structured and engaging sessions have helped improve motor skills, coordination, and daily functioning. Their patience and understanding truly stand out.",
+   "date": "2026-04-03",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmVwsTEbWBJYvqBNUc839XddndwbGbDqEn4OboZ7g__PAi2Z621zjZ5ZI1Ezk9EER-cYiWD",
+   "name": "Sami R.",
+   "rating": 5,
+   "text": "My child yashu is very blessed that he is in M square under the expert therapist and he is now in very progressive stage. where he starting communicate with the help of 2-3 words to joining into a sentence, meaningful communication with help of speech therapy and he is more confident in supervision of fine therapist of their field here, environment is also very friendly for my child where my child is happy to go each and every day, to meet his teachers n friends. 'Special thanks to Dr. Meenal maam she is like an angel for my child she take care of small to big things in a systematic way and cantrol yashu's autism on a correct time. yashu's progress makes me so surprised he learned alot day by day . I appreciate M square whole team work ,they prove that efforts are only key of to unlock autism. Thanks M Square!",
+   "date": "2026-04-01",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnorv5--u8iOIleKTLin7U3P6F7aQhzCj8L25yGYoNuWiG8R-oyz9g10fQyShJMBq1YA1g4",
+   "name": "Divyansh S.",
+   "rating": 5,
+   "text": "A trustworthy therapy center with skilled and compassionate therapists. Highly recommended for children who need special attention.",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqneReNBNR9nfzduUbPSfXBTKEX0Csoq98Vh4OSpl0AZY2EzcQ6O7atoLCeyf0o_UDw5Pmt1cg",
+   "name": "Deepesh S.",
+   "rating": 5,
+   "text": "Great experience as a first timer. I barely waited to be helped when i checked in.The staff and Dr.Meenal Jain were all very friendly and helpful. I especially loved how Dr.Meenal really took her time to explain my friend’s son sensory and behavioural issues very well and suggested some techniques to handle him when he is adamant with me as well as explained what she will do in Occupational Therapy and how speech therapy helps to improve his communication skills. I had a great visit and doctors demeanour has really put me at ease so i highly recommend this clinic",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqnUvOMpo9bxgZVhQ23LDsxXkLLcOpyBIOu8hcsY3dpUUbgRjyMGJMPCg1p43rZnvUFmzVzU",
+   "name": "Rahul S.",
+   "rating": 5,
+   "text": "Very good experience here. The staff is kind, supportive, and truly cares about patients’ well-being. The environment is calm, clean, and welcoming. I would highly recommend this place to anyone looking for quality care and support.",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqnSswFQ0r9WOJ3KzTVvmWKWaW0nLA-MNf7Gl0ripXR05R3v1KIf1j5mJ37xdiXfVLbkVvYq",
+   "name": "Vikram S.",
+   "rating": 5,
+   "text": "They Provide best service",
+   "date": "2026-02-18",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnCH7GEnE9L7pHYc-V8RTq6m6m1QYZ_4ZypTR-Emxcw8hsU73YeiF-0ZXjkwlsVo1kRcj3OIw",
+   "name": "Anisha G.",
+   "rating": 5,
+   "text": "Seeing our child improve day by day feels like a blessing. The team works with patience and genuine compassion. Every small achievement is celebrated here. Thank you for changing our child’s journey.",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqmHzbhi38oRWSqZrnFLd1MT73S9y3Q96mfX6lOBafF0cR060ka_BUQ-_nOWv3r151LQd4V4",
+   "name": "Akhil C.",
+   "rating": 5,
+   "text": "Our child’s communication skills and confidence have improved significantly after joining Msquare Mind and Mobility. The therapists motivate children in such a positive way that they look forward to sessions. We are grateful for the consistent efforts and professional approach.",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqkXoa_wnF9rrZCr0EjypoNqnanhZrVR7iUGcLMyZgWAG8668j7G2gcCQ1mzXdqaS9EKUq8C",
+   "name": "Ilu B.",
+   "rating": 5,
+   "text": "Choosing Msquare Mind and Mobility for our child’s OT and Speech Therapy was one of the best decisions we made. We were very worried at first, but the structured therapy plan and regular feedback gave us confidence and hope. The team is supportive, understanding, and truly dedicated to every child’s progress. We are very thankful as parents☺️",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqk1F4i8Kx1SY_td3wPADV6mm2z_ZceSFOmLVqpe4b9S_3-KWHb5zDl6EJgorcp1fHD1AB6K",
+   "name": "Ritu A.",
+   "rating": 5,
+   "text": "Very good experience with Dr Meenal Jain. The other staff was also supportive, the clinic is well equipped with all the necessity equipment.",
+   "date": "2026-02-18",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqnwwNzzYZlzGWK9y0G9XqB6T9BSA8MU1m07uI_bVPd3RaQc9T70k-jUeYHA0iL-iWd2J74Sbw",
+   "name": "Sahil B.",
+   "rating": 5,
+   "text": "Its very nice , the staff is very good and polite. They listen to my child very carefully and i see lot of improvement in his behaviour",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqnDRqeiUIEmhvwVGWNWQbkI24o29Zg5LItZnEngjtPG5z3lYMQ_zOvM9MwKEbRULlGhAwMRww",
+   "name": "Nitin M.",
+   "rating": 5,
+   "text": "Very expert and great team👍🏻",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqmuJz69k7NfjyKW4fYxZoMNmDa_V1dwyg7QpAGFwNSj2DY4JnqaE-1DwhECsIONmvUSRVOFjg",
+   "name": "Aayushi J.",
+   "rating": 5,
+   "text": "Dr Meenal is amazing. The clinic is having all the necessary equipments in place. The other staff is also kids friendly.",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqmp4j1FUfPu6IT9hKG5RiEQTMBey2IsGLC80eftKzI851ybHAR09xB-8Sj1oK8qCbTTyx3HsQ",
+   "name": "Prateek J.",
+   "rating": 5,
+   "text": "It was a good and hassle-free experience. @Dr. Meenal👍",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqlaMkHKKCu1BGCL0J20UcPl13HD902Rl4QPt6z_NknO2FSm7Ha0e6WO9UqFNXFzVhNVpGo9nQ",
+   "name": "Morpankhi",
+   "rating": 5,
+   "text": "Excellent service and very supportive staff. Highly recommended!",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqkMYeMAagC8_8S36SpzNMVJWC01ntb26BhPUdToHL0yWv4rxxn4368GzPqv81M8q1esWudz8g",
+   "name": "Prince P.",
+   "rating": 5,
+   "text": "Very experienced therapist, highly recommended.",
+   "date": "2026-02-17",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqnMwAZQZ2gfv0Ox_KLYcH38MhQ1IxYcQtLrkV29zZeOcYHC8FS638wLkwR9XYkNbOaXPQH39A",
+   "name": "Joshi P.",
+   "rating": 5,
+   "text": "M2 mind and mobility therapeutic centre in sector 48 is best centre where lots of hope of parents is really fullfilled... It's less than 3 month my daughter join session of speech and ot and she has lot of improvement in speech. Meenal mam team is doing great efforts on my daughter. I would like to thank u kavita mam.,Rahul sir ,himanshu mam and komal mam with there great efforts on my daughter. Group discussion and individual feedback which has given on monthly it's commendable. She made our daughter feel comfortable and exited about speech.meenal mam is so kind and any kid will love her. We appreciate all your help and can hope that daughter speaks well....thanks again and appreciate Meenal mam and your team..., do great In future also...🌹🌹🌹🌹🌹",
+   "date": "2026-02-16",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmNJ23u2wwME59cy5JNbmYiDnel9syJFrKUB6RDCeoqtvc9DgDTAcbx9PHGe0czmWbd0wyv",
+   "name": "Sushil K.",
+   "rating": 5,
+   "text": "Outstanding service is provided to my child by M square specifically Dr. Mrinal Jain. Thanks for the support you are providing to my loved one Piyush.",
+   "date": "2026-01-14",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmKgiOQYe_GVFegK2FDlD8uYKJR7SuThuUem9d9sN0tlua8nmfralfrPRnGTlw6OEq4XSo6fA",
+   "name": "Kailash",
+   "rating": 5,
+   "text": "M2 Mind and Mobility Therapeutic Centre is truly a blessing for children with autism and their families. The occupational therapists and special educators here are incredibly skilled, patient, and understanding. They work with genuine care and a personalized approach that brings visible growth in the child’s development. Their dedication towards enhancing sensory, motor, and learning abilities is commendable. The environment is safe, nurturing, and designed to make children feel comfortable and engaged. I highly recommend this centre to any parent looking for the right support and guidance for their child’s unique journey. Thanks to Dr. Meenal Jain. For M2clinic. My blessings 😇🙏",
+   "date": "2025-07-22",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOql0WKA_6REaGcL9dCP4gL30EijwqISe8g-M5sWFWxTAZjVgbOAxk5SIitL-RcxfnDIdCBCo",
+   "name": "Gitu M.",
+   "rating": 5,
+   "text": "I am very satisfied with the quality of speech therapy provided. After 2 months therapy i have noticed significant improvement in my child speech clarity, vocabulary and sentence structure and social interaction skills. I am very thankful to the team specially himanshu and jyoti mam for speech therapy. I am very happy that I have explored this centre. I highly recommend their services for anyone in need of OT and speech therapy.",
+   "date": "2025-07-09",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqmiB6vcOlB0XlQPCmKRbZ6NrPGEJ-8Ie5K5sIJ9D_mhJtRbxlIwXLtCXOnjYwsLtmsovls2hw",
+   "name": "Nk N.",
+   "rating": 5,
+   "text": "Very good experience.. thank you ma'am",
+   "date": "2025-07-08",
+   "sector": "91"
+  },
+  {
+   "id": "AbFvOqk6aCuMj7iAlDnodjg0PZFRcWIoQzDZQgfkVUmvb4-t1IMuFuTzhACMXVlTODvFsnybivWF3w",
+   "name": "Kanchan C.",
+   "rating": 5,
+   "text": "I am completely impressed with Meenal Jain ma'am. She is very knowledgeable in her field. My son is autistic, having sensory issues. I tried many centres and this worked very well for me. I could see my child improving each day and her staff member, Komal ma'am is also very polite and friendly. Thank you so much M square 🙏.",
+   "date": "2025-04-04",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkNGv9qzXQXQYrZ84xxIo2xtlYF0rgGhKqoQwfOviLlX84rckljiNVS7creiwRWS8L0xViLAQ",
+   "name": "Stuti P.",
+   "rating": 5,
+   "text": "I strongly recommend this school. Dr. Meenal and all teachers & staffs are very patient with each child. It has a strong academic system which helps the child to grow gradually.",
+   "date": "2025-02-10",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnSeK3mfgrXkICJ-Vf8Fj7ukJi9qPRrQ88EBcvrNeeigxYvB4Ckguo-KBoeROgsw53SrZ54Tg",
+   "name": "Saurabh S.",
+   "rating": 5,
+   "text": "Good services, highly recommend",
+   "date": "2024-09-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnDJhbk_PGOXbk266Pv9bQR7NJNC26Qeb6qitQfbPyDX7Sag2WRCrtyBrOLx6cPUncvBcHDLQ",
+   "name": "Sahil B.",
+   "rating": 5,
+   "text": "Loved how patiently they give the treatment responding to each and every query.",
+   "date": "2024-09-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqn7VeXvurVSQnimAbJ5ZYrC6h4EjopTCeAl8KfNkT9pPHulEey2njbe--SXRVxjhtSRSCCkoA",
+   "name": "Vivek S.",
+   "rating": 5,
+   "text": "She is a wonderful therapist and understand the problem well. I took advise on back pain and got releif within a week.",
+   "date": "2024-09-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqn2WqY2PJShDVZ2TbDgILOx1u2zGNMdCVAdqDdK2Of2qBeV6QVVC5ANWGSpWhIafyHYUJKMyw",
+   "name": "Gaurav A.",
+   "rating": 5,
+   "text": "Had been hearing about this doctor, who is more a coach rather than a doctor. You can visit her for any child issues.",
+   "date": "2024-09-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmf-EALwB9cBr36HExmM9oRTBa-hFUmlIvXSYoKebc2_kOc-PYjwocjLfRk1Z-YDA0aQKlybA",
+   "name": "Swarna A.",
+   "rating": 5,
+   "text": "Enrolled my child for speech delay at M Sqaure and was very happy with the results. Due to lack of time from my end could only do sessions for 15 days but have seen great results. Dr. Meenal and her team is very professional, knowledgeable and helpful. Each and every session my child attend helped him. I am very thankful to the entire team of M Square!",
+   "date": "2024-08-20",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkYlGHQLxIgl9O2sDstNG24MOH-DyWm85JMDQEWEMDafjsKMTWt8xB8G5fluDQ2z5JPuMXb",
+   "name": "Kutu D.",
+   "rating": 5,
+   "text": "My daughter had been going to M2 since last November and we have witnessed positive difference in her. Meenal Ma'am and her team is very skilled and experienced. They know what they are doing and will guide you in the right direction. Special thanks to Jagriti Ma'am (Speech Therapist) and Neha Ma'am (Occupational therapist) for helping in my daughter's learning journey and making it a joyful one. Also, making it a stress-free one for Us as Parents. As we are leaving Gurgaon will miss M square.",
+   "date": "2024-08-17",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqn2V3ETu1MepQOgTq5tHrL1PcQznXiU0gwnxYC44jBoLpoDeo8PsrMViw4ii25TOY-I6A5dIA",
+   "name": "Shivani G.",
+   "rating": 5,
+   "text": "Wonderful center, we saw improvement in our kid within first week and in 2 months of span he is doing great. We have observed lots of improvement in his vocal skills and he is also disciplined. Thanks for Meenal Mam,Nidhi Mam and whole M2 center .",
+   "date": "2024-08-06",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmOVUsbZC5Hvy9jhnnFxqJq4AUsn4FEIWA472dOImyVWZNeOHJtRSQC7KpuFI0UXxYEYsy76w",
+   "name": "Swati D.",
+   "rating": 5,
+   "text": "Dr. Meenal Jain is an experienced therapist and her clinical reasoning is absolutely 💯.",
+   "date": "2024-08-03",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmMAn9Wp0L6n_cOUG7YsjI7-__qqXtNZfL-10M7cGhwP9USPs4J9imgsENDLfZbMK_kWOMlng",
+   "name": "Urvashi Y.",
+   "rating": 5,
+   "text": "Its been an year my son is taking sessions from Mind and Mobility. I observe significant development in my son. I am really thankful to Meenal Ma'am and her team for their efforts and support. Dr. Meenal and her team provide personalized, innovative therapy in a welcoming environment. Their expertise and commitment are truly impressive. I highly recommend their services for anyone in need of occupational therapy. I really want to mention the EEIP program run by M square for kids, which highly effective and prepare kids for the school by making them independent in basic life skills like eating, playing, command following and in various other activities. I am really greatful for entire team for making innovative efforts and keeping parents in loop continuously.",
+   "date": "2024-05-24",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnQH-UpCnONmW5FaeVkDpt_kKBK740gWXbfbUTKjZ54om8MLjh993IqY63L7pKCGIn3IwLArQ",
+   "name": "Shivani S.",
+   "rating": 5,
+   "text": "Hi all I must share that in situation that of hers(my daughter)...I couldn't have asked for anything better than this center.. Meenal you are a true angel to her...I mean.. your methodology...your care...your attention ment so much to her...and she was so comfortable with you that today she is free of any therapies...yes believe me guys she is... all because of your hard work Meenal and your staff... specially Komal...who is an expert of her field . Thank you so much... Must say that ..there expertise and your patience is the key guys...all the best .",
+   "date": "2024-04-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkBZub62aQWscaltE3e42uzD16FpQb9A-oh3O1Knjs8B8vhQ3WqPcZ3z7rEZYF0syzOioWMBg",
+   "name": "Manish K.",
+   "rating": 5,
+   "text": "We have visited many centres for OT and other activities. But we have finally understood that the way M2 team handles the child, it is the best among options available. The Director Dr Meenal Jain is herself involved in each and every activity and developmental needs of the child. She is not like other owners who sit in cabin and give lot of knowledge but themselves does not apply for the child's betterment. M2 team not only support children but are supportive for parents also considering the ups and down parents face while handling their children. Please meet the M2 team at least once if you need help in OT/Speech/Special education. Even her first meeting and guidance will make so many things clear in parents' mind.",
+   "date": "2024-03-09",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkJfKmxSRLlJqJwWbbheAtaGXXqDWNbixUuoXXAknQYoJK4bYy56knEq_zqdMd0AeJV8He98g",
+   "name": "Purnima B.",
+   "rating": 5,
+   "text": "M2 Mind and Mobility is one of the best centres for OT and Speech therapy.....the therapists are very knowledgeable, hardworking, compassionate towards kids and parents and passionate towards their profession......a quality one rarely find these days, when everyone just wants to make money..... I have seen tremendous improvement in the language skills of my child in a span of 2 months.....and I am grateful I explored this centre and started coming here after seeing great reviews on Google... Meenal mam, Jagriti mam, Neha mam and Komal mam ...all are superb,,in fact all the therapists here are awesome !!!!!!",
+   "date": "2023-02-16",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmDg8r_PJMG_xWEjee5yTmFD82SApZ0F0oYvXzQZXZLLSHjtrfQhqR5JD3n5CVzN0FPbsxDDg",
+   "name": "Namrata S.",
+   "rating": 5,
+   "text": "Dedicated teachers giving personal attention to each student in their overall personality development. I highly recommend this place for occupational, speech, behavioral therapy and special education",
+   "date": "2022-09-21",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqkfwmZCPA5Z7a-Y_TmppAXGnuToImtcc4I-7CVhj91jWH_Ext9Mth4z-L2P66gxgoNTwUyVFQ",
+   "name": "Lipika M.",
+   "rating": 5,
+   "text": "Focussing on strength of a child is what that is more important. Giving value and quality to the efforts of the parent is what u get here. Dr. Meenal Keep up the good work 👍",
+   "date": "2022-03-17",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqnbMOK6jRrk9OeZ7MV0_LWqhAWZM8gFla7uGcTRSUGlwcWlZ4Mo8vB3fHi68THQqzLqf6JeJg",
+   "name": "Swati D.",
+   "rating": 5,
+   "text": "The center is run by an efficient and highly knowledgeable and experienced therapist. Kids are in safe hands.",
+   "date": "2021-10-01",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmp0xNBPwqZ21RSoBYqnPNXeMrUHHlCJPgBB0dRgNLemI6qKbl0-8THZTPEgt2yUrylksvpcQ",
+   "name": "Siddhartha C.",
+   "rating": 5,
+   "text": "Very helpful and cooperative. I would suggest people to visit M Square.",
+   "date": "2021-09-23",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmo0OghYEnqLxXRR1jT9ovAD9hf7WTzx5OT761nirFOj_P0CO-H6-Bmng8ZXN79oLMlg1UtVw",
+   "name": "Sheepika S.",
+   "rating": 5,
+   "text": "Experienced and humble occupational therapist ever met. She has a great knowledge about how to work with children.",
+   "date": "2021-04-06",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqmsUuYll9OuzMuzuy6k6fKp68hdLF4ku3rlDmtYzdAOSK0PI66IAZRQi3L-XrbHq-QPlf3O",
+   "name": "Bipin S.",
+   "rating": 5,
+   "text": "A very professional therapist with extreme knowledge of all kind of therapies. If anyone is facing any kind of back related pain, they must visit to Dr. Meenal for their betterment. She is very soft spoken and humble who listens to your problem carefully. A big plus for a neat and clean clinic.",
+   "date": "2021-02-23",
+   "sector": "48"
+  },
+  {
+   "id": "AbFvOqloWlpor8qzvKauD8xgQ_gdmAT-Zz_0cbQ4GBTEDQbDLZR4IDloisOEakVmaQwDx0ZKe03SJQ",
+   "name": "Gurdeep S.",
+   "rating": 5,
+   "text": "Dr. Meenal is thorough proffessional, with great practical knowledge and experience. I got relieved from cervical pain after attending couple of sessions, which otherwise weren't being diagnosed by any other physiotherapist. With opening of new center I hope many more will get correct treatment for their problems.",
+   "date": "2021-02-13",
+   "sector": "48"
+  }
+ ]
+}
