@@ -78,7 +78,7 @@
       "street": "2600, Sector 46",
       "map_url": "https://share.google/GOeOVKFjmFt1P3i6k",
       "gbp_url": "https://share.google/GOeOVKFjmFt1P3i6k",
-      "nearby": [],
+      "nearby": ["Sector 45", "Sector 47", "Sector 49", "Sector 50", "South City 1"],
       "postal": "122003"
     }
   },
