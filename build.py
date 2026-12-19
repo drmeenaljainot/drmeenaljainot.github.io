@@ -123,22 +123,29 @@ def other_sector_links(sector: str) -> str:
 
 def book_html(sector: str | None = None) -> str:
     where = f" at {SECTORS[sector]['label']}" if sector else ""
-    return f'<section class="cta"><h2>Book an appointment{e(where)}</h2><p>Call <a href="tel:{SITE["phone_tel"]}">{e(SITE["phone_display"])}</a> or email <a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>.</p></section>'
+    wa = "https://wa.me/" + SITE["phone_tel"].lstrip("+")
+    return (f'<section class="cta"><h2>Book an appointment{e(where)}</h2><p>Talk to our team about your child. We reply on call and WhatsApp during clinic hours.</p>'
+            f'<p><a class="btn p" href="tel:{SITE["phone_tel"]}">Call {e(SITE["phone_display"])}</a><a class="btn s" href="{wa}">WhatsApp us</a>'
+            f'<a class="btn s" href="mailto:{e(SITE["email"])}">Email</a></p></section>')
 
 
 # ---------------------------------------------------------------- pages
 def build_pages():
     # Home
-    sectors_li = "".join(f"<li>{link(sector_path(s), 'Pediatric therapy in ' + SECTORS[s]['label'])}: {e(address_line(s))}</li>" for s in SECTORS)
-    services_li = "".join(f"<li>{link('/' + k + '/', v['name'])}: {e(v['answer'].split('.')[0])}.</li>" for k, v in SERVICES.items())
-    body = f"""<p class="answer">{e(NAME)} is a children's therapy centre in Gurgaon offering speech and language therapy, occupational therapy, special education and behaviour therapy (ABA). Founded in {SITE['founded']} by {e(SITE['founder'])}, it has centres in Sector 48, Sector 91 and Sector 46.</p>
-<section><h2>Our Gurgaon centres</h2><ul>{sectors_li}</ul></section>
-<section><h2>Therapies for children</h2><ul>{services_li}</ul></section>
+    wa = "https://wa.me/" + SITE["phone_tel"].lstrip("+")
+    sector_cards = "".join(f'<li><a class="card" href="{sector_path(sc)}"><strong>Pediatric therapy in {e(SECTORS[sc]["label"])}</strong><span>{e(address_line(sc))}</span><em>View centre and timings</em></a></li>' for sc in SECTORS)
+    service_cards = "".join(f'<li><a class="card" href="/{k}/"><strong>{e(v["name"])}</strong><span>{e(v["answer"].split(". ")[0].rstrip("."))}.</span><em>Learn more</em></a></li>' for k, v in SERVICES.items())
+    body = f"""<div class="hero"><div><p class="answer">{e(NAME)} is a children's therapy centre in Gurgaon offering speech and language therapy, occupational therapy, special education, child physiotherapy and behaviour therapy (ABA). Founded in {SITE['founded']} by {e(SITE['founder'])}, it has centres in Sector 48, Sector 91 and Sector 46.</p>
+<p><a class="btn p" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a><a class="btn w" href="{wa}">WhatsApp us</a><a class="btn s" href="#centres">Find a centre</a></p></div><!--HERO_IMG--></div>
+<ul class="trust"><li>Since {SITE['founded']}</li><li>3 centres in Gurgaon</li><li>Speech · OT · Special education · ABA · Physiotherapy</li><li>Led by {e(SITE['founder'])}</li></ul>
+<section><h2>Therapies for children</h2><ul class="cards">{service_cards}</ul></section>
+<section><h2>How we work with your child</h2><ol class="steps"><li><strong>Assessment</strong><br>We observe your child, talk with you and check speech, movement, play and learning.</li><li><strong>Personal plan</strong><br>Clear goals set with you, using play-based sessions with the right therapists together.</li><li><strong>Parents involved</strong><br>You learn simple activities to practise at home so progress continues between sessions.</li></ol></section>
+<section id="centres"><h2>Our Gurgaon centres</h2><ul class="cards">{sector_cards}</ul></section>
 <section><h2>Timings</h2>{hours_html()}</section>
 {faq_html(HOME_FAQ)}{book_html()}"""
     org = {
         "@type": "Organization", "@id": url("/#organization"), "name": NAME, "alternateName": SHORT, "url": url("/"),
-        "telephone": SITE["phone_tel"], "email": SITE["email"], "foundingDate": SITE["founded"],
+        "telephone": SITE["phone_tel"], "email": SITE["email"], "foundingDate": SITE["founded"], "logo": url("/logo-512.png"),
         "founder": {"@type": "Person", "name": SITE["founder"]},
         "sameAs": [v for v in SITE["social"].values() if v],
     }
@@ -373,7 +380,9 @@ def build_images():
         return
     alt = PHOTOS["alt"]
     svc_link = link("/services/", "children's therapy services in Gurgaon")
-    inject("/", f'<figure class="hero">{pic(PHOTOS["home"], alt[PHOTOS["home"]], eager=True)}</figure>')
+    for pg in PAGES:
+        if pg["path"] == "/":
+            pg["body"] = pg["body"].replace("<!--HERO_IMG-->", f'<figure>{pic(PHOTOS["home"], alt[PHOTOS["home"]], eager=True, sizes="(max-width: 759px) 100vw, 440px")}</figure>')
     inject("/msquare-team/", f'<figure>{pic(PHOTOS["team"], alt[PHOTOS["team"]], eager=True)}</figure>')
     inject("/blogs/kids-therapy-picnic-gurgaon/", f'<figure>{pic(PHOTOS["picnic"], alt[PHOTOS["picnic"]])}</figure>')
     inject("/autism-spectrum-disorder/", f'<figure>{pic(PHOTOS["autism"], alt[PHOTOS["autism"]])}</figure>')
@@ -423,11 +432,12 @@ def render(p: dict) -> str:
 <title>{e(p['title'])}</title><meta name="description" content="{e(p['desc'])}"><link rel="canonical" href="{e(canon)}">{robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}"><meta property="og:url" content="{e(canon)}">
-{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="/">{e(NAME)}</a>{nav()}</header>
-<main id="main">{bc_html}<h1>{e(p['h1'])}</h1>{p['body']}</main>{footer()}</body></html>
+<header><div class="bar"><a class="brand" href="/"><img class="logo" src="/logo-96.webp" width="40" height="40" alt="M SQUARE logo"><span>{e(NAME)}</span></a>{nav()}<a class="hcall" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a></div></header>
+<main id="main">{bc_html}<h1>{e(p['h1'])}</h1>{p['body']}</main>{footer()}
+<div class="sticky"><a class="btn p" href="tel:{SITE['phone_tel']}">Call now</a><a class="btn w" href="https://wa.me/{SITE['phone_tel'].lstrip('+')}">WhatsApp</a></div></body></html>
 """
 
 
@@ -438,12 +448,45 @@ def social_html() -> str:
     return "<p>Follow and message us: " + " · ".join(f'<a rel="me noopener" href="{e(v)}">{e(n)}</a>' for n, v in items) + "</p>"
 
 
-CSS = """:root{--c:#1d5c63;--bg:#fbfaf7;--t:#1f2a2c}*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg)}
-header,footer,main{max-width:860px;margin:0 auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
-.brand{font-weight:700;color:var(--c);text-decoration:none;font-size:1.15rem}nav{display:flex;flex-wrap:wrap;gap:0 4px}nav a{color:var(--c);display:inline-block;padding:12px 10px;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}a{color:var(--c)}h1{font-size:1.9rem;line-height:1.25;margin:.6em 0}h2{font-size:1.3rem;margin:1.6em 0 .4em}h3{font-size:1.05rem;margin:1.1em 0 .2em}
-.answer{font-size:1.1rem;background:#eef5f4;border-left:4px solid var(--c);padding:12px 16px;border-radius:4px}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;font-size:.9rem}.crumbs li+li:before{content:"›";margin-right:6px;color:#888}
-.cta{background:var(--c);color:#fff;padding:8px 20px 14px;border-radius:8px;margin-top:2em}.cta a{color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}footer{border-top:1px solid #ddd;font-size:.92rem;margin-top:2em}
-blockquote{margin:1em 0;padding:4px 16px;border-left:4px solid #cfe0de;background:#fff}blockquote footer{font-size:.9rem;color:#555}blockquote footer:before{content:"— "}.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:8px;background:#222 center/cover;color:#fff;cursor:pointer}.posts li{margin-bottom:1em}img{max-width:100%;height:auto;display:block}figure{margin:1em 0}figure img{border-radius:8px;width:100%}.gallery{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gallery li{margin:0}.gallery img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.person{background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:4px 16px 8px}.person h3{margin:.6em 0 .2em}.person p{margin:.2em 0;font-size:.95rem}address{font-style:normal}li a,footer a{display:inline-block;padding:6px 0}.cta a{padding:8px 0}body{overflow-wrap:break-word}@media(max-width:600px){body{font-size:16px}h1{font-size:1.55rem}header{padding:8px 14px}main,footer{padding:12px 16px}}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px}"""
+THEMES = {
+    "brand": {"c": "#1f4ba5", "c2": "#163a85", "acc": "#f5b83d", "accT": "#2a2108", "tint": "#e9effa", "bg": "#fbfcff", "dark": "#0f2a5c", "line": "#dde3f0"},
+    # c = brand colour, c2 = darker shade for text on tint, acc = accent (buttons), tint = soft background, bg = page, dark = footer
+    "sunny": {"c": "#0f766e", "c2": "#0b5a54", "acc": "#f5b83d", "accT": "#2a2108", "tint": "#e8f4f2", "bg": "#fffdf8", "dark": "#0b3b38", "line": "#e6e2d6"},
+    "clinical": {"c": "#1e4e8c", "c2": "#173b6b", "acc": "#38bdf8", "accT": "#06263a", "tint": "#e8f1fb", "bg": "#ffffff", "dark": "#10284a", "line": "#dbe3ee"},
+    "plum": {"c": "#6d3f9e", "c2": "#522f78", "acc": "#ffb38a", "accT": "#3a1a08", "tint": "#f1eaf8", "bg": "#fffbfa", "dark": "#3b2358", "line": "#eadfe6"},
+}
+THEME = THEMES.get(SITE.get("theme", "brand"), THEMES["brand"])
+
+CSS = ":root{" + "".join(f"--{k}:{v};" for k, v in THEME.items()) + "--t:#1f2a2c;--w:1040px}" + """
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--c)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}img{max-width:100%;height:auto;display:block}
+h1{font-size:2.1rem;line-height:1.2;margin:.5em 0 .5em;letter-spacing:-.01em;color:var(--c2)}h2{font-size:1.5rem;line-height:1.3;margin:2em 0 .5em;color:var(--c2)}h2:after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--acc);margin-top:6px}h3{font-size:1.1rem;margin:1.2em 0 .2em}
+main{max-width:var(--w);margin:0 auto;padding:8px 20px 40px}main p,main li{max-width:72ch}
+body>header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.bar{max-width:var(--w);margin:0 auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--c2);text-decoration:none;font-size:1.05rem;padding:6px 0}.logo{width:40px;height:40px;border-radius:9px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:0 2px}nav a{color:var(--t);display:inline-block;padding:10px 10px;min-height:44px;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:8px}nav a:hover{background:var(--tint);color:var(--c2)}
+.hcall{background:var(--c);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:1rem;margin:4px 8px 4px 0}.btn.p{background:var(--acc);color:var(--accT)}.btn.s{background:#fff;color:var(--c2);border-color:var(--c)}.btn.w{background:#1a9e55;color:#fff}.btn:hover{filter:brightness(.95)}
+.answer{font-size:1.1rem;background:var(--tint);border-left:5px solid var(--c);padding:14px 18px;border-radius:0 12px 12px 0;color:#16302d}
+.crumbs ol{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;font-size:.9rem;color:#666}.crumbs li+li:before{content:"›";margin-right:6px;color:#999}.crumbs a{padding:6px 0;display:inline-block}
+.hero{display:grid;gap:20px;align-items:center;margin:8px 0 8px}.hero .answer{margin:0 0 12px}.hero figure{margin:0}.hero img{border-radius:20px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0}.trust li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600;color:var(--c2)}
+.cards{list-style:none;padding:0;margin:12px 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.cards li{max-width:none}
+.card{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--t);transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.09);border-color:var(--c)}.card strong{display:block;color:var(--c2);font-size:1.08rem;margin-bottom:4px}.card span{font-size:.95rem;color:#475055}.card em{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--c);font-size:.92rem}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.steps li{counter-increment:s;background:var(--tint);border-radius:16px;padding:16px 18px;max-width:none}.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;margin-bottom:6px}
+.cta{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:22px 24px 26px;border-radius:20px;margin-top:2.2em}.cta h2{color:#fff;margin-top:.2em}.cta h2:after{background:var(--acc)}.cta a:not(.btn){color:#fff}.cta p{max-width:none}
+main li a,main section>ul a{display:inline-block;padding:5px 0}
+blockquote{margin:1em 0;padding:8px 18px;border-left:5px solid var(--acc);background:#fff;border-radius:0 12px 12px 0;box-shadow:0 1px 0 var(--line)}blockquote footer{font-size:.9rem;color:#555;margin:0;padding:0;border:0;background:none;max-width:none}blockquote footer:before{content:"— "}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#222 center/cover;color:#fff;cursor:pointer;font-weight:700}.posts li{margin-bottom:1em}
+figure{margin:1em 0}figure img{border-radius:16px;width:100%}.gallery{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gallery li{margin:0;max-width:none}.gallery img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.person{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 18px 12px}.person h3{margin:.6em 0 .2em;color:var(--c2)}.person p{margin:.2em 0;font-size:.95rem}address{font-style:normal}
+body>footer{background:var(--dark);color:#dcebe9;margin-top:3em;padding:32px 20px 96px;font-size:.93rem}body>footer>*{max-width:var(--w);margin-left:auto;margin-right:auto}body>footer a{color:#fff;display:inline-block;padding:5px 0}body>footer strong a{color:var(--acc)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:50}
+.sticky{display:none}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}h1{font-size:2.6rem}body>footer{padding-bottom:36px}}
+@media(max-width:759px){body>header{position:static}body{font-size:16px}h1{font-size:1.65rem}.bar{padding:4px 14px}.hcall{display:none}main{padding:6px 16px 30px}nav a{padding:8px 9px;font-size:.92rem}
+.sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}.sticky .btn{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"""
 
 
 def write(path: Path, text: str):
