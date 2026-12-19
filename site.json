@@ -39,7 +39,7 @@
     "48": {
       "slug": "sector-48-gurgaon",
       "label": "Sector 48, Gurgaon",
-      "street": "Vipul World, Sohna Road, Sector 48",
+      "street": "E 56A Ground Floor, opposite to Brijwasi Sweets, Vipul World, Sector 48",
       "map_url": "https://share.google/blTjyTCM45fq55rgU",
       "gbp_url": "https://share.google/blTjyTCM45fq55rgU",
       "nearby": [
@@ -55,19 +55,22 @@
         "Hero Honda Chowk",
         "Subhash Chowk",
         "Southern Peripheral Road (SPR)"
-      ]
+      ],
+      "postal": "122018",
+      "street_short": "Vipul World, Sohna Road, Sector 48"
     },
     "91": {
       "slug": "sector-91-gurgaon",
       "label": "Sector 91, Gurgaon",
-      "street": "DLF Garden City, Sector 91",
+      "street": "DLF Garden City, B2-15, Sector 91",
       "map_url": "https://share.google/X0Z36zjNhl9juO3zc",
       "gbp_url": "https://share.google/X0Z36zjNhl9juO3zc",
       "nearby": [
         "Sector 90",
         "Sector 93",
         "Sector 95"
-      ]
+      ],
+      "postal": "122505"
     },
     "46": {
       "slug": "sector-46-gurgaon",

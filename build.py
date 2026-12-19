@@ -298,7 +298,7 @@ def build_pages():
 <section><h2>Therapies at this centre</h2><ul>{svc_li}</ul></section>{near}
 {faq_html(faqs)}{other_sector_links(s)}{book_html(s)}"""
         add(sector_path(s), f"Pediatric Therapy in {label} | M SQUARE",
-            f"Speech therapy, occupational therapy, special education and ABA for children at M SQUARE, {d['street']}, Gurgaon. Call {SITE['phone_display']}.",
+            f"Speech therapy, occupational therapy, special education and ABA for children at M SQUARE, {d.get('street_short', d['street'])}, Gurgaon. Call {SITE['phone_display']}.",
             f"Pediatric Therapy in {label}", body, [(label, sector_path(s))], [clinic_schema(s), faq_schema(faqs)])
 
         for k, v in SERVICES.items():
@@ -315,7 +315,7 @@ def build_pages():
 <section><h2>More at our {e(label)} centre</h2><ul><li>{link(sector_path(s), 'All therapy services in ' + label)}</li>{others}</ul>
 <h2>{e(v['short'])} at our other Gurgaon centres</h2><ul>{elsewhere}</ul></section>{book_html(s)}"""
             add(sector_service_path(s, k), f"{v['name']} in {label} | M SQUARE",
-                f"{v['name']} for children in {label} at M SQUARE, {d['street']}, Gurgaon. Call {SITE['phone_display']} to book an assessment.", f"{v['name']} in {label}", body,
+                f"{v['name']} for children in {label} at M SQUARE, {d.get('street_short', d['street'])}, Gurgaon. Call {SITE['phone_display']} to book an assessment.", f"{v['name']} in {label}", body,
                 [(label, sector_path(s)), (v["name"], sector_service_path(s, k))], [clinic_schema(s), faq_schema(faqs)])
 
     # About, founder, contact
