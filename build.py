@@ -135,10 +135,11 @@ def build_pages():
     wa = "https://wa.me/" + SITE["phone_tel"].lstrip("+")
     sector_cards = "".join(f'<li><a class="card" href="{sector_path(sc)}"><strong>Pediatric therapy in {e(SECTORS[sc]["label"])}</strong><span>{e(address_line(sc))}</span><em>View centre and timings</em></a></li>' for sc in SECTORS)
     service_cards = "".join(f'<li><a class="card" href="/{k}/"><strong>{e(v["name"])}</strong><span>{e(v["answer"].split(". ")[0].rstrip("."))}.</span><em>Learn more</em></a></li>' for k, v in SERVICES.items())
-    body = f"""<div class="hero"><div><p class="answer">{e(NAME)} is a children's therapy centre in Gurgaon offering speech and language therapy, occupational therapy, special education, child physiotherapy and behaviour therapy (ABA). Founded in {SITE['founded']} by {e(SITE['founder'])}, it has centres in Sector 48, Sector 91 and Sector 46.</p>
-<p><a class="btn p" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a><a class="btn w" href="{wa}">WhatsApp us</a><a class="btn s" href="#centres">Find a centre</a></p></div><!--HERO_IMG--></div>
-<ul class="trust"><li>Since {SITE['founded']}</li><li>3 centres in Gurgaon</li><li>Speech · OT · Special education · ABA · Physiotherapy</li><li>Led by {e(SITE['founder'])}</li></ul>
-<section><h2>Therapies for children</h2><ul class="cards">{service_cards}</ul></section>
+    hero = f"""<section class="hband"><div class="wrap hgrid"><div class="htext"><p class="eyebrow">Children's therapy centre in Gurgaon</p><h1>Pediatric Therapy in Gurgaon</h1>
+<p class="lead">{e(NAME)} offers speech and language therapy, occupational therapy, special education, child physiotherapy and behaviour therapy (ABA). Founded in {SITE['founded']} by {e(SITE['founder'])}, with centres in Sector 48, Sector 91 and Sector 46.</p>
+<p class="btns"><a class="btn p" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a><a class="btn wo" href="{wa}">WhatsApp us</a><a class="btn ghost" href="#centres">Find a centre</a></p>
+<ul class="htrust"><li>Since {SITE['founded']}</li><li>3 Gurgaon centres</li><li>Led by {e(SITE['founder'])}</li></ul></div><!--HERO_IMG--></div></section>"""
+    body = f"""<section><h2>Therapies for children</h2><ul class="cards">{service_cards}</ul></section>
 <section><h2>How we work with your child</h2><ol class="steps"><li><strong>Assessment</strong><br>We observe your child, talk with you and check speech, movement, play and learning.</li><li><strong>Personal plan</strong><br>Clear goals set with you, using play-based sessions with the right therapists together.</li><li><strong>Parents involved</strong><br>You learn simple activities to practise at home so progress continues between sessions.</li></ol></section>
 <section id="centres"><h2>Our Gurgaon centres</h2><ul class="cards">{sector_cards}</ul></section>
 <section><h2>Timings</h2>{hours_html()}</section>
@@ -153,6 +154,7 @@ def build_pages():
     add("/", "Pediatric Therapy in Gurgaon: Speech, OT, Special Ed | M SQUARE",
         f"Children's speech therapy, occupational therapy, special education and ABA in Gurgaon. Centres in Sector 48, 91 and 46. Call {SITE['phone_display']}.",
         "Pediatric Therapy in Gurgaon", body, [], [org, site, faq_schema(HOME_FAQ)] + [clinic_schema(s) for s in SECTORS])
+    PAGES[-1]["hero"] = hero
 
     # Services hub
     svc = "".join(f"<section><h2>{link('/' + k + '/', v['name'])}</h2><p>{e(v['answer'])}</p><p>Available in: " + ", ".join(link(sector_service_path(s, k), SECTORS[s]['label']) for s in SECTORS) + "</p></section>" for k, v in SERVICES.items())
@@ -382,7 +384,7 @@ def build_images():
     svc_link = link("/services/", "children's therapy services in Gurgaon")
     for pg in PAGES:
         if pg["path"] == "/":
-            pg["body"] = pg["body"].replace("<!--HERO_IMG-->", f'<figure>{pic(PHOTOS["home"], alt[PHOTOS["home"]], eager=True, sizes="(max-width: 759px) 100vw, 440px")}</figure>')
+            pg["hero"] = pg["hero"].replace("<!--HERO_IMG-->", f'<figure>{pic(PHOTOS["home"], alt[PHOTOS["home"]], eager=True, sizes="(max-width: 759px) 100vw, 460px")}</figure>')
     inject("/msquare-team/", f'<figure>{pic(PHOTOS["team"], alt[PHOTOS["team"]], eager=True)}</figure>')
     inject("/blogs/kids-therapy-picnic-gurgaon/", f'<figure>{pic(PHOTOS["picnic"], alt[PHOTOS["picnic"]])}</figure>')
     inject("/autism-spectrum-disorder/", f'<figure>{pic(PHOTOS["autism"], alt[PHOTOS["autism"]])}</figure>')
@@ -425,6 +427,13 @@ def render(p: dict) -> str:
     if p["crumbs"]:
         bc_html = "<nav aria-label='Breadcrumb' class='crumbs'><ol>" + "".join(f"<li>{link(pt, t) if i < len(crumbs) - 1 else e(t)}</li>" for i, (t, pt) in enumerate((c[0], c[1]) for c in crumbs)) + "</ol></nav>"
         schema.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "item": url(pt)} for i, (t, pt) in enumerate(crumbs)]})
+    if p.get("hero"):
+        banner, main_html = p["hero"], p["body"]
+    else:
+        lm = _re.match(r'\s*<p class="answer">(.*?)</p>', p["body"], _re.S)
+        lead = f'<p class="lead">{lm.group(1)}</p>' if lm else ""
+        main_html = p["body"][lm.end():] if lm else p["body"]
+        banner = f'<section class="pband"><div class="wrap">{bc_html}<h1>{e(p["h1"])}</h1>{lead}</div></section>'
     ld = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False) if schema else ""
     robots = "" if (p["index"] and LIVE) else '<meta name="robots" content="noindex,follow">'
     return f"""<!DOCTYPE html>
@@ -435,15 +444,22 @@ def render(p: dict) -> str:
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">{og_image}<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style>
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}</head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header><div class="bar"><a class="brand" href="/"><img class="logo" src="/logo-96.webp" width="40" height="40" alt="M SQUARE logo"><span>{e(NAME)}</span></a>{nav()}<a class="hcall" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a></div></header>
-<main id="main">{bc_html}<h1>{e(p['h1'])}</h1>{p['body']}</main>{footer()}
+{topbar()}<header><div class="bar"><a class="brand" href="/"><img class="logo" src="/logo-96.webp" width="40" height="40" alt="M SQUARE logo"><span>{e(NAME)}</span></a>{nav()}<a class="hcall" href="tel:{SITE['phone_tel']}">Call {e(SITE['phone_display'])}</a></div></header>
+{banner}<main id="main" class="{'home' if p.get('hero') else 'card'}">{main_html}</main>{footer()}
 <div class="sticky"><a class="btn p" href="tel:{SITE['phone_tel']}">Call now</a><a class="btn w" href="https://wa.me/{SITE['phone_tel'].lstrip('+')}">WhatsApp</a></div></body></html>
 """
 
 
+def topbar() -> str:
+    hrs = " · ".join(h["label"] for h in SITE["hours"][:2])
+    items = [(k.replace("TODO_", "").title().replace("Youtube", "YouTube"), v) for k, v in SITE["social"].items() if v] + [("WhatsApp", "https://wa.me/" + SITE["phone_tel"].lstrip("+"))]
+    soc = " ".join(f'<a rel="me noopener" href="{e(v)}">{e(n)}</a>' for n, v in items)
+    return f'<div class="top"><div class="bar"><span>Call <a href="tel:{SITE["phone_tel"]}">{e(SITE["phone_display"])}</a> <i>·</i> {e(hrs)}</span><span class="soc">{soc}</span></div></div>'
+
+
 def social_html() -> str:
     """Footer links to every social profile that has a URL in site.json, plus WhatsApp."""
-    items = [(k.replace("TODO_", "").title(), v) for k, v in SITE["social"].items() if v]
+    items = [(k.replace("TODO_", "").title().replace("Youtube", "YouTube"), v) for k, v in SITE["social"].items() if v]
     items.append(("WhatsApp", "https://wa.me/" + SITE["phone_tel"].lstrip("+")))
     return "<p>Follow and message us: " + " · ".join(f'<a rel="me noopener" href="{e(v)}">{e(n)}</a>' for n, v in items) + "</p>"
 
@@ -486,7 +502,24 @@ body>footer{background:var(--dark);color:#dcebe9;margin-top:3em;padding:32px 20p
 @media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}h1{font-size:2.6rem}body>footer{padding-bottom:36px}}
 @media(max-width:759px){body>header{position:static}body{font-size:16px}h1{font-size:1.65rem}.bar{padding:4px 14px}.hcall{display:none}main{padding:6px 16px 30px}nav a{padding:8px 9px;font-size:.92rem}
 .sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}.sticky .btn{margin:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}"""
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.top{background:var(--dark);color:#cfe0f5;font-size:.84rem}.top .bar{padding:6px 20px}.top a{color:#fff;text-decoration:none;font-weight:600;padding:4px 0}.top i{opacity:.5;font-style:normal;margin:0 4px}.soc{display:flex;gap:16px}.top a:hover{text-decoration:underline}
+body>header{box-shadow:0 2px 14px rgba(15,42,92,.07)}.bar{min-height:64px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.hband{background:radial-gradient(900px 420px at 85% -10%,rgba(245,184,61,.22),transparent 60%),linear-gradient(135deg,var(--c) 0%,var(--c2) 100%);color:#fff;padding:44px 0 64px;border-radius:0 0 36px 36px;margin-bottom:8px}
+.hgrid{display:grid;gap:28px;align-items:center}.hband h1{color:#fff;font-size:2.15rem;line-height:1.12;margin:.15em 0 .45em}.eyebrow{display:inline-block;margin:0;background:rgba(255,255,255,.14);color:#fff;padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.lead{font-size:1.1rem;line-height:1.6;color:#e6eefb;max-width:60ch;margin:0 0 14px}.btns{margin:18px 0 8px}.btn.wo{background:#fff;color:var(--c2)}.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.htrust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:16px 0 0;font-size:.92rem;color:#dbe7fb}.htrust li{max-width:none;padding-left:22px;position:relative}.htrust li:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.hband figure{margin:0}.hband img{border-radius:26px;border:6px solid rgba(255,255,255,.9);box-shadow:0 18px 44px rgba(5,20,60,.35);width:100%}
+.pband{background:radial-gradient(700px 300px at 90% -20%,rgba(245,184,61,.18),transparent 60%),linear-gradient(135deg,var(--c),var(--c2));color:#fff;padding:22px 0 64px;border-radius:0 0 28px 28px}
+.pband h1{color:#fff;font-size:2rem;margin:.2em 0 .3em}.pband .lead{margin-bottom:0}.pband .crumbs ol{color:#c9d8f3;margin:0 0 6px;align-items:center;line-height:1.4;font-size:.92rem}.pband .crumbs li{display:flex;align-items:center}.pband .crumbs a{padding:0;font-weight:600}.pband .crumbs a{color:#fff}.pband .crumbs li+li:before{color:#9fb6e0}
+main.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 36px rgba(15,42,92,.09);margin:-40px auto 0;position:relative;padding:12px 32px 36px;max-width:calc(var(--w) - 40px)}
+main.home{padding-top:10px}main.card>section:first-child>h2:first-child,main.card>h2:first-child{margin-top:1em}
+main li>a{font-weight:600;text-decoration:none}main li>a:hover{text-decoration:underline}main.card ul:not(.cards):not(.gallery):not(.posts):not(.steps){padding-left:1.2em}
+.cta{margin-bottom:0}.cta .btn.s{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+@media(min-width:760px){.hgrid{grid-template-columns:1.15fr .85fr}.hband h1{font-size:3rem}.hband{padding:56px 0 84px}.pband h1{font-size:2.6rem}.pband{padding-bottom:76px}}
+@media(max-width:759px){.top{display:none}.hband{padding:28px 0 40px;border-radius:0 0 26px 26px}.hband h1{font-size:1.9rem}main.card{margin:-28px 12px 0;padding:6px 18px 28px;border-radius:18px}.pband{padding:14px 0 48px}.pband h1{font-size:1.6rem}.wrap{padding:0 16px}.hgrid{gap:22px}}
+"""
 
 
 def write(path: Path, text: str):
