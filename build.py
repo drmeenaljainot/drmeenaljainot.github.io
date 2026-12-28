@@ -10,6 +10,7 @@ import datetime
 import json
 import shutil
 import sys
+from urllib.parse import quote
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -293,7 +294,7 @@ def build_pages():
             (f"What are the timings at the {label} centre?", "; ".join(h["label"] for h in SITE["hours"]) + f". {SITE['hours_note']}"),
             (f"How do I book a session in {label}?", f"Call {SITE['phone_display']} or email {SITE['email']}."),
         ]
-        body = f"""<p class="answer">{e(NAME)} runs a children's therapy centre in {e(label)}, at {e(d['street'])}. It offers speech and language therapy, occupational therapy, special education and behaviour therapy (ABA).</p>
+        body = f"""<p class="answer">{e(NAME)} runs a children's therapy centre in {e(label)}, at {e(d['street'])}. It offers speech and language therapy, occupational therapy, special education, child physiotherapy and behaviour therapy (ABA).</p>
 <section><h2>Address and timings</h2><address>{e(NAME)}, {e(address_line(s))}<br>Phone: <a href="tel:{SITE['phone_tel']}">{e(SITE['phone_display'])}</a></address>{hours_html()}</section>
 <section><h2>Therapies at this centre</h2><ul>{svc_li}</ul></section>{near}
 {faq_html(faqs)}{other_sector_links(s)}{book_html(s)}"""
@@ -306,7 +307,7 @@ def build_pages():
             others = "".join(f"<li>{link(sector_service_path(s, o), ov['name'] + ' in ' + label)}</li>" for o, ov in SERVICES.items() if o != k)
             elsewhere = "".join(f"<li>{link(sector_service_path(o, k), v['short'] + ' in ' + SECTORS[o]['label'])}</li>" for o in SECTORS if o != s)
             near_p = f"<p>Families come to this centre from {e(', '.join(d['nearby']))} and surrounding areas.</p>" if d["nearby"] else ""
-            body = f"""<p class="answer">{e(v['answer'])} At our {e(label)} centre, this is offered at {e(d['street'])}.</p>
+            body = f"""<p class="answer">{e(v['answer'])} Available at our {e(label)} centre.</p>
 <section><h2>What {e(v['short'].lower())} includes</h2><ul>{''.join(f'<li>{e(i)}</li>' for i in v['includes'])}</ul></section>
 <section><h2>Signs a child may benefit</h2><ul>{''.join(f'<li>{e(i)}</li>' for i in v['signs'])}</ul><p>These are common signs, not a diagnosis. An assessment is the way to find out.</p></section>
 <section><h2>How we work</h2><p>{e(v['approach'])}</p></section>
@@ -577,7 +578,7 @@ def render(p: dict) -> str:
         banner = f'<section class="pband"><div class="wrap">{bc_html}<h1>{e(p["h1"])}</h1>{lead}</div></section>'
     ld = json.dumps({"@context": "https://schema.org", "@graph": schema}, ensure_ascii=False) if schema else ""
     robots = "" if (p["index"] and LIVE) else '<meta name="robots" content="noindex,follow">'
-    return f"""<!DOCTYPE html>
+    page = f"""<!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p['title'])}</title><meta name="description" content="{e(p['desc'])}"><link rel="canonical" href="{e(canon)}">{robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:locale" content="en_IN">
@@ -589,6 +590,9 @@ def render(p: dict) -> str:
 {banner}<main id="main" class="{'home' if p.get('hero') else 'card'}">{main_html}</main>{footer()}
 <div class="sticky"><a class="btn p" href="tel:{SITE['phone_tel']}">Call now</a><a class="btn w" href="https://wa.me/{SITE['phone_tel'].lstrip('+')}">WhatsApp</a></div></body></html>
 """
+    wa = "https://wa.me/" + SITE["phone_tel"].lstrip("+")
+    about = p["h1"] if "Gurgaon" in p["h1"] and not p["path"].startswith("/blogs/") else "therapy for my child"
+    return page.replace(f'href="{wa}"', f'href="{wa}?text={quote("Hello M SQUARE, I would like to know about " + about + ".")}"')
 
 
 def analytics_html() -> str:
@@ -660,7 +664,8 @@ body>footer{background:var(--dark);color:#dcebe9;margin-top:3em;padding:32px 20p
 .sticky{display:none}
 @media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}h1{font-size:2.6rem}body>footer{padding-bottom:36px}}
 @media(max-width:759px){body>header{position:static}body{font-size:16px}h1{font-size:1.65rem}.bar{padding:4px 14px}.hcall{display:none}main{padding:6px 16px 30px}nav a{padding:8px 9px;font-size:.92rem}
-.sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}.sticky .btn{margin:0}}
+.sticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}.sticky .btn{margin:0}
+nav{flex-wrap:nowrap;overflow-x:auto;width:100%;justify-content:space-between}nav a{white-space:nowrap;padding:9px 4px}.pband .crumbs li:last-child:not(:first-child){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .top{background:var(--dark);color:#cfe0f5;font-size:.84rem}.top .bar{padding:6px 20px}.top a{color:#fff;text-decoration:none;font-weight:600;padding:4px 0}.top i{opacity:.5;font-style:normal;margin:0 4px}.soc{display:flex;gap:16px}.top a:hover{text-decoration:underline}
 body>header{box-shadow:0 2px 14px rgba(15,42,92,.07)}.bar{min-height:64px}
