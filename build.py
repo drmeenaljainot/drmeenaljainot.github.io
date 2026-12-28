@@ -342,6 +342,18 @@ def build_pages():
 <section><h2>Areas we serve</h2><p>Families visit our centres from {e(areas)} and nearby areas of Gurgaon.</p></section>""",
         [("Contact", "/contact/")])
 
+    # Privacy: must match what analytics_html() and the site really do
+    mail = f'<a href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a>'
+    add("/privacy/", "Privacy Policy | M SQUARE",
+        "What the M SQUARE website collects, the cookies it uses, and how to contact us about your information.", "Privacy Policy",
+        f"""<p class="answer">This page explains what information is collected when you use this website, run by {e(NAME)}, Gurgaon.</p>
+<section><h2>What we collect on this website</h2><p>The website has no sign-up or enquiry forms. We use Google Analytics and Google Ads measurement to learn which pages are visited, roughly where visitors are, what device they use, whether they arrived from one of our advertisements, and whether they tapped Call or WhatsApp. These services use cookies and similar identifiers.</p></section>
+<section><h2>Advertising</h2><p>We set this website not to use your visit for personalised advertising, and we do not build advertising audiences from the therapy or condition pages you read.</p></section>
+<section><h2>When you contact us</h2><p>If you call, message us on WhatsApp or email us, we receive what you choose to share, such as your name, number and details about your child. We use it to reply to you and arrange services. We do not sell it. WhatsApp and email providers handle messages under their own privacy policies.</p></section>
+<section><h2>Other services</h2><p>The website is hosted on GitHub Pages, which may record technical details such as your IP address. Videos load from YouTube when you play them, and links to maps and social media open services with their own privacy policies.</p></section>
+<section><h2>Your choices</h2><p>You can block or delete cookies in your browser, or use <a href="https://tools.google.com/dlpage/gaoptout">Google's Analytics opt-out add-on</a>. To ask what information we hold about you or your child, or to have it corrected or deleted, email {mail}.</p></section>""",
+        [("Privacy", "/privacy/")])
+
 
 # ---------------------------------------------------------------- phase B: imported and condition pages
 def merge_imported_faqs():
@@ -538,7 +550,7 @@ def footer() -> str:
     cols = "".join(f"<div><strong>{link(sector_path(s), SECTORS[s]['label'])}</strong><br>{e(address_line(s))}</div>" for s in SECTORS)
     svc = " · ".join(link('/' + k + '/', v['name']) for k, v in SERVICES.items())
     return f"""<footer><div class="cols">{cols}</div><p>{svc}</p>
-<p>{updates_link()}<a href="/reviews/">Parent reviews</a></p>
+<p>{updates_link()}<a href="/reviews/">Parent reviews</a> · <a href="/privacy/">Privacy</a></p>
 <p>{e(NAME)} · <a href="tel:{SITE['phone_tel']}">{e(SITE['phone_display'])}</a> · <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p>
 <p>{e(SITE['hours'][0]['label'])}; {e(SITE['hours'][1]['label'])}. {e(SITE['hours_note'])}</p>{social_html()}</footer>"""
 
@@ -580,11 +592,19 @@ def render(p: dict) -> str:
 
 
 def analytics_html() -> str:
-    """GA4 loaded after the page is fully loaded and the browser is idle, so it never delays first paint. Live builds only."""
+    """GA4 loaded after the page is fully loaded and the browser is idle, so it never delays first paint. Live builds only.
+
+    Ad personalisation stays off: this is a children's therapy site, and Google Ads does not allow audiences built on health.
+    Call and WhatsApp taps are sent as phone_click and whatsapp_click events, to be marked as conversions in Google."""
     gid = SITE.get("analytics_id")
     if not (LIVE and gid):
         return ""
-    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','" + gid + "');"
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+            "gtag('consent','default',{ad_personalization:'denied'});"
+            "gtag('set','allow_google_signals',false);gtag('set','allow_ad_personalization_signals',false);"
+            "gtag('js',new Date());gtag('config','" + gid + "');"
+            "document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');"
+            "var n=h.indexOf('tel:')===0?'phone_click':h.indexOf('https://wa.me/')===0?'whatsapp_click':'';if(n)gtag('event',n,{transport_type:'beacon'})});"
             "addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=1;"
             "s.src='https://www.googletagmanager.com/gtag/js?id=" + gid + "';document.head.appendChild(s)},{timeout:3000})})</script>")
 
