@@ -3,18 +3,20 @@
 Static site for msquareclinic.com, built with `python3 build.py` into `docs/` (served by GitHub Pages).
 
 ```
-python3 build.py        # build the preview
-python3 check.py        # SEO and link audit (titles, H1, canonical, schema, anchors, trailing slashes)
-python3 build.py --cutover   # also writes docs/CNAME; only when the real domain should point here
+python3 build.py --cutover   # build the live site (indexable, Analytics, docs/CNAME)
+python3 check.py             # SEO and link audit (titles, H1, canonical, schema, anchors, trailing slashes)
+python3 build.py             # local preview only (noindex, no CNAME): do not commit its output
 ```
+
+Working rules are in `AGENTS.md`.
 
 Facts live in `site.json` (address, hours, social links, nearby areas) and page copy in `content.py`.
 Empty fields in `site.json` are left out of the pages and schema rather than guessed. Medical wording should be
-reviewed by Dr. Meenal Jain before launch.
+reviewed by Dr. Meenal Jain.
 
 ## Editing content (no code changes needed)
 
-Everything below is plain JSON in `content_data/`. After any change run `python3 build.py && python3 check.py`.
+Everything below is plain JSON in `content_data/`. After any change run `python3 build.py --cutover && python3 check.py`.
 
 | What | File | How |
 |---|---|---|
@@ -24,13 +26,9 @@ Everything below is plain JSON in `content_data/`. After any change run `python3
 | Google updates | `content_data/updates.json` | List of `{date, sector, title, body}` (`sector` is 48, 91 or 46). `/updates/` appears once the list is non-empty. |
 | Photos | `content_data/photos.json` | Photo id to alt text, plus which photo each page uses. New photos: put the original in `assets_src/` and run `python3 tools/optimize_images.py`. |
 
-### Planned automation (same pattern as the Google and Instagram posts)
+### Automation
 
-Each automation only has to append to one of the JSON files above, commit, and let GitHub Pages rebuild:
-
-- **Blogs:** a daily/weekly job drafts a post into `content_data/blogs/`, emails the same Approve link, and commits only after approval.
-- **Google updates:** when a Google post is published, also append it to `updates.json`, so `/updates/` mirrors Google Business Profile.
-- **Reviews:** only copy reviews the reviewer has approved. Do not auto-publish raw reviews.
+The private marketing repo's weekly job writes `google_reviews.json` and `updates.json`, rebuilds and pushes here. Blogs are added by hand; automating them with an approval email is still only an idea.
 
 ## Speed
 

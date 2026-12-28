@@ -1,6 +1,6 @@
 # Domain switch plan: www.msquareclinic.com from Google Sites to GitHub Pages
 
-Status: PLAN ONLY. Nothing below has been done. Do not start without the owner's go-ahead.
+Status: DONE on 2026-12-19. The site is live on GitHub Pages with HTTPS enforced and the sitemap accepted by Search Console. The plan below is kept as a record; the rollback values still apply. The optional apex destination change to `https://` has not been made, and Bing Webmaster has not been confirmed.
 
 ## What we found (2026-12-19, read-only lookups)
 
