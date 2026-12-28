@@ -40,6 +40,7 @@ LEGACY = {
     "/services/autism/": "/autism-spectrum-disorder/",
     "/request-callback/": "/contact/",
     "/add-a-review/": "/reviews/",
+    "/home/": "/",
 }
 
 PAGES: list[dict] = []
