@@ -714,7 +714,7 @@ def main():
     else:
         robots_txt = "User-agent: *\nDisallow: /\n\n# Preview build, not indexable. For the real site run: python3 build.py --cutover\n"
     write(OUT / "robots.txt", robots_txt)
-    lines = [f"# {NAME}", "", f"> {NAME} is a children's therapy centre in Gurgaon, India, founded in {SITE['founded']} by {SITE['founder']}. It offers speech and language therapy, occupational therapy, special education and behaviour therapy (ABA).", "", "## Centres"]
+    lines = [f"# {NAME}", "", f"> {NAME} is a children's therapy centre in Gurgaon, India, founded in {SITE['founded']} by {SITE['founder']}. It offers speech and language therapy, occupational therapy, special education, behaviour therapy (ABA) and child physiotherapy.", "", "## Centres"]
     lines += [f"- [{SECTORS[s]['label']}]({url(sector_path(s))}): {address_line(s)}" for s in SECTORS]
     lines += ["", "## Services"] + [f"- [{v['name']}]({url('/' + k + '/')}): {v['answer']}" for k, v in SERVICES.items()]
     lines += ["", "## Contact", f"- Phone: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {'; '.join(h['label'] for h in SITE['hours'])}. {SITE['hours_note']}", ""]
