@@ -35,6 +35,7 @@ SERVICE_AREAS = ["48", "49", "50", "51", "67", "68", "69", "70", "70A", "71", "7
 LEGACY = {
     "/occupational-therapy-2/": "/occupational-therapy/",
     "/speech-therapy-2/": "/speech-therapy/",
+    "/speech-and-language-therapy/": "/speech-therapy/",
     "/M-Square-is-a-Speech-and-Occupational-Therapy-clinic-in-Gurgaon/": "/",
     "/services/autism/": "/autism-spectrum-disorder/",
     "/request-callback/": "/contact/",
